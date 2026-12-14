@@ -4,18 +4,517 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <meta name="description" content="Portfolio et CV d'Ahmed Sefdine, Data Analyst et Business Intelligence Analyst, spécialisé en statistiques, Python, SQL, Power BI et Machine Learning.">
-
-    <meta name="keywords" content="Ahmed Sefdine, Data Analyst, Business Intelligence Analyst, Data Analytics, Python, SQL, Power BI, Machine Learning, Statistiques, GitHub, Sénégal">
-
+    <meta name="description" content="Portfolio et CV d'Ahmed Sefdine, Data Analyst et Business Intelligence Analyst. Statistiques, Python, SQL, Power BI et Machine Learning.">
+    <meta name="keywords" content="Ahmed Sefdine, Data Analyst, Business Intelligence, Data Analytics, Python, SQL, Power BI, Machine Learning, Statistiques, GitHub, Sénégal">
     <meta name="author" content="Ahmed Sefdine">
     <meta name="robots" content="index, follow">
 
-    <link href="https://fonts.googleapis.com/css?family=Roboto&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.11.2/css/all.css">
-    <link rel="stylesheet" href="css/style.css">
 
     <title>Ahmed Sefdine | Data Analyst & Business Intelligence Analyst</title>
+
+    <style>
+        *, *::before, *::after { box-sizing: border-box; }
+
+        :root {
+            --bg: #eef2f7;
+            --card: #ffffff;
+            --text: #1e293b;
+            --muted: #64748b;
+            --accent: #0f766e;
+            --accent-2: #0d9488;
+            --accent-soft: #ccfbf1;
+            --border: #e2e8f0;
+            --radius: 16px;
+            --shadow: 0 1px 2px rgba(15, 23, 42, .04), 0 8px 24px rgba(15, 23, 42, .06);
+            --shadow-hover: 0 2px 4px rgba(15, 23, 42, .06), 0 16px 40px rgba(15, 23, 42, .10);
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            margin: 0;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.65;
+            font-size: 15px;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        .main-wrapper {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 32px 24px 48px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 28px;
+            align-items: start;
+        }
+
+        .clr { display: none; }
+
+        /* ---------- HEADER ---------- */
+        #main-header {
+            grid-column: 1 / -1;
+            background: var(--card);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            padding: 34px 36px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 36px;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid var(--border);
+        }
+
+        #main-header::before {
+            content: "";
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--accent-2), #14b8a6, #5eead4);
+        }
+
+        #main-header .left { flex: 1; min-width: 0; }
+        #main-header .right { flex-shrink: 0; }
+
+        #main-header h1 {
+            margin: 0 0 18px;
+            font-size: 2.1rem;
+            font-weight: 800;
+            letter-spacing: -0.025em;
+            color: var(--text);
+            line-height: 1.15;
+        }
+
+        #navbar ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px 22px;
+        }
+
+        #navbar .item {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.88rem;
+            color: var(--muted);
+        }
+
+        #navbar .item i {
+            color: var(--accent-2);
+            width: 16px;
+            text-align: center;
+            font-size: 0.85rem;
+        }
+
+        #navbar .item a {
+            color: var(--muted);
+            text-decoration: none;
+            transition: color .2s ease, border-color .2s ease;
+            border-bottom: 1px solid transparent;
+            padding-bottom: 1px;
+        }
+
+        #navbar .item a:hover {
+            color: var(--accent);
+            border-bottom-color: var(--accent);
+        }
+
+        #main-header .right img {
+            width: 130px;
+            height: 130px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid var(--accent-soft);
+            box-shadow: 0 10px 28px rgba(15, 118, 110, .20);
+            display: block;
+        }
+
+        /* ---------- COLONNES ---------- */
+        .left-side, .right-side {
+            display: flex;
+            flex-direction: column;
+            gap: 28px;
+            min-width: 0;
+        }
+
+        /* ---------- CARTES ---------- */
+        .subsection {
+            background: var(--card);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            padding: 28px 30px;
+            border: 1px solid var(--border);
+            transition: box-shadow .25s ease, transform .25s ease;
+        }
+
+        .subsection:hover {
+            box-shadow: var(--shadow-hover);
+            transform: translateY(-1px);
+        }
+
+        .subtitle {
+            margin: 0;
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 0.09em;
+            text-transform: uppercase;
+            color: var(--accent);
+            display: flex;
+            align-items: center;
+            gap: 9px;
+        }
+
+        .subtitle i {
+            color: var(--accent-2);
+            font-size: 0.85rem;
+        }
+
+        .hr {
+            width: 44px;
+            height: 3px;
+            background: var(--accent-2);
+            border-radius: 2px;
+            margin: 12px 0 20px;
+        }
+
+        .dashed-hr {
+            border-top: 1px dashed var(--border);
+            margin: 22px 0;
+        }
+
+        /* ---------- TEXTE ---------- */
+        .job-desc {
+            color: var(--text);
+            font-size: 0.94rem;
+            margin: 0;
+            line-height: 1.75;
+        }
+
+        .sigle {
+            margin: 0 0 6px;
+            font-size: 1.03rem;
+            font-weight: 700;
+            color: var(--text);
+            line-height: 1.35;
+        }
+
+        .sigle i {
+            color: var(--accent-2);
+            font-size: 0.85rem;
+            margin-right: 4px;
+        }
+
+        .job-school {
+            margin: 0 0 8px;
+            font-size: 0.92rem;
+            font-weight: 500;
+            color: var(--accent);
+            line-height: 1.45;
+        }
+
+        .job-school a {
+            color: var(--accent-2);
+            text-decoration: none;
+            border-bottom: 1px dashed var(--accent-2);
+            transition: border-color .2s;
+        }
+
+        .job-school a:hover { border-bottom-style: solid; }
+
+        .time-location {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px 18px;
+            margin: 0 0 14px;
+            font-size: 0.81rem;
+            font-weight: 400;
+            color: var(--muted);
+        }
+
+        .time-location span {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .time-location i {
+            color: var(--accent-2);
+            font-size: 0.78rem;
+        }
+
+        .subsection ul {
+            margin: 0;
+            padding-left: 18px;
+            font-size: 0.91rem;
+            line-height: 1.65;
+        }
+
+        .subsection ul li {
+            margin-bottom: 8px;
+            padding-left: 2px;
+        }
+
+        .subsection ul li::marker { color: var(--accent-2); }
+
+        .achievement { display: inline; }
+
+        .description {
+            font-size: 0.91rem;
+            color: var(--text);
+            margin: 10px 0 12px;
+            line-height: 1.65;
+        }
+
+        /* ---------- LIENS GITHUB ---------- */
+        .item {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.84rem;
+            margin: 4px 0 10px;
+        }
+
+        .item i { color: var(--text); font-size: 0.95rem; }
+
+        .item a {
+            color: var(--accent-2);
+            text-decoration: none;
+            font-weight: 500;
+            border-bottom: 1px dashed var(--accent-2);
+            transition: color .2s, border-color .2s;
+        }
+
+        .item a:hover {
+            color: var(--accent);
+            border-bottom-style: solid;
+        }
+
+        /* ---------- LANGUES ---------- */
+        .lang-row { margin-bottom: 16px; }
+        .lang-row:last-child { margin-bottom: 0; }
+
+        .lang-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 12px;
+            margin-bottom: 6px;
+        }
+
+        .lang-name {
+            font-weight: 600;
+            font-size: 0.92rem;
+        }
+
+        .lang-level {
+            font-size: 0.78rem;
+            color: var(--muted);
+            text-align: right;
+        }
+
+        progress {
+            width: 100%;
+            height: 8px;
+            -webkit-appearance: none;
+            appearance: none;
+            border: none;
+            border-radius: 999px;
+            overflow: hidden;
+            background: #e2e8f0;
+            display: block;
+        }
+
+        progress::-webkit-progress-bar {
+            background: #e2e8f0;
+            border-radius: 999px;
+        }
+
+        progress::-webkit-progress-value {
+            background: linear-gradient(90deg, var(--accent-2), #5eead4);
+            border-radius: 999px;
+        }
+
+        progress::-moz-progress-bar {
+            background: linear-gradient(90deg, var(--accent-2), #5eead4);
+            border-radius: 999px;
+        }
+
+        /* ---------- COMPÉTENCES EN BARRES ---------- */
+        .skill-bar { margin-bottom: 16px; }
+        .skill-bar:last-child { margin-bottom: 0; }
+
+        .skill-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 12px;
+            margin-bottom: 6px;
+        }
+
+        .skill-head span:first-child {
+            font-weight: 600;
+            font-size: 0.91rem;
+        }
+
+        .skill-head span:last-child {
+            font-size: 0.78rem;
+            color: var(--muted);
+        }
+
+        /* ---------- COMPÉTENCES EN BADGES ---------- */
+        .skillset h3 {
+            margin: 20px 0 10px;
+            font-size: 0.86rem;
+            font-weight: 700;
+            color: var(--text);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .skillset h3::before {
+            content: "";
+            width: 4px;
+            height: 14px;
+            background: var(--accent-2);
+            border-radius: 2px;
+        }
+
+        .skillset:first-of-type h3 { margin-top: 0; }
+
+        .skillset ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .skillset ul li.skill-item {
+            background: var(--accent-soft);
+            color: var(--accent);
+            padding: 5px 13px;
+            border-radius: 999px;
+            font-size: 0.81rem;
+            font-weight: 500;
+            margin: 0;
+            transition: background .2s ease, color .2s ease, transform .2s ease;
+            border: 1px solid transparent;
+            cursor: default;
+        }
+
+        .skillset ul li.skill-item:hover {
+            background: var(--accent-2);
+            color: #fff;
+            transform: translateY(-1px);
+        }
+
+        /* ---------- QUALITÉS ---------- */
+        .interest {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 9px 0;
+            font-size: 0.92rem;
+            border-bottom: 1px dashed var(--border);
+        }
+
+        .interest:last-child { border-bottom: none; }
+
+        .interest i {
+            color: var(--accent-2);
+            width: 20px;
+            text-align: center;
+            font-size: 0.92rem;
+            flex-shrink: 0;
+        }
+
+        /* ---------- CITATION ---------- */
+        .quote-desc {
+            font-size: 1.02rem;
+            font-style: italic;
+            color: var(--text);
+            line-height: 1.65;
+            margin: 0 0 12px;
+        }
+
+        .quote-desc sup i {
+            color: var(--accent-2);
+            font-size: 0.85rem;
+        }
+
+        .author {
+            display: block;
+            text-align: right;
+            font-size: 0.84rem;
+            font-weight: 600;
+            color: var(--muted);
+            font-style: normal;
+        }
+
+        /* ---------- FOOTER ---------- */
+        #main-footer {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 24px 24px 40px;
+            text-align: center;
+            font-size: 0.82rem;
+            color: var(--muted);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 22px;
+            flex-wrap: wrap;
+        }
+
+        #main-footer p { margin: 0; }
+
+        #main-footer a {
+            color: var(--accent);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        #main-footer a:hover { text-decoration: underline; }
+
+        #main-footer i { color: var(--accent-2); }
+
+        /* ---------- RESPONSIVE ---------- */
+        @media (max-width: 920px) {
+            .main-wrapper { grid-template-columns: 1fr; gap: 20px; }
+            #main-header { flex-direction: column-reverse; text-align: center; }
+            #main-header h1 { font-size: 1.8rem; }
+            #navbar ul { justify-content: center; }
+        }
+
+        @media (max-width: 560px) {
+            .main-wrapper { padding: 18px 14px 32px; gap: 16px; }
+            .subsection { padding: 22px 20px; }
+            #main-header { padding: 26px 22px; }
+            #main-header .right img { width: 110px; height: 110px; }
+            #main-header h1 { font-size: 1.55rem; }
+            .subtitle { font-size: 0.74rem; }
+        }
+
+        @media print {
+            body { background: #fff; }
+            .subsection, #main-header { box-shadow: none; border: 1px solid #ddd; }
+            .main-wrapper { max-width: 100%; padding: 0; }
+        }
+    </style>
 </head>
 
 <body>
@@ -66,8 +565,6 @@
             <div class="right">
                 <img src="images/avatar.jpg" alt="Photo de profil d'Ahmed Sefdine">
             </div>
-
-            <div class="clr"></div>
         </header>
 
 
@@ -84,22 +581,27 @@
                 <div class="hr"></div>
 
                 <p class="job-desc">
-                    Analyste de données diplômé d'un Master 2 en Statistique et
-                    Informatique Décisionnelle, avec des expériences professionnelles
-                    au sein de l'ANSD, de l'INSEED et de l'ANACM.
+                    Analyste de données basé à Dakar, titulaire d'un Master 2 en
+                    Statistique et Informatique Décisionnelle. J'ai travaillé dans
+                    plusieurs institutions publiques, au Sénégal (ANSD) et aux
+                    Comores (INSEED, ANACM), ce qui m'a permis de découvrir des
+                    terrains très différents : enquêtes socio-économiques, indices
+                    de prix, trafic aérien.
 
-                    Je possède des compétences en analyse statistique, traitement
-                    et valorisation des données, Business Intelligence et
-                    modélisation prédictive. Je maîtrise notamment Python, SQL
-                    et Power BI pour transformer des données complexes en
-                    informations exploitables et accompagner la prise de décision.
-                    Je développe également une activité de formateur indépendant
-                    au sein de Data Bridge, où je transmets des compétences en
-                    collecte, traitement et analyse des données.
+                    Au quotidien, je passe beaucoup de temps à nettoyer, croiser
+                    et visualiser des données. Je travaille principalement avec
+                    Python, SQL et Power BI, et je m'intéresse de près au Machine
+                    Learning appliqué. J'aime les projets où les chiffres servent
+                    vraiment à éclairer une décision.
 
-                    Rigoureux, curieux et orienté résultats, je souhaite contribuer
-                    à des projets à forte valeur ajoutée dans les domaines de la
-                    Data Analytics, de la Business Intelligence et du Machine Learning.
+                    Depuis quelques mois, je forme aussi des apprenants via Data
+                    Bridge sur la collecte, le traitement et l'analyse de données.
+                    C'est un volet qui me tient à cœur, parce qu'il m'oblige à
+                    rendre les concepts accessibles.
+
+                    Je cherche aujourd'hui à m'investir sur des projets de Data
+                    Analytics, de Business Intelligence et de Machine Learning,
+                    avec une exigence de rigueur et de clarté.
                 </p>
             </div>
 
@@ -117,8 +619,7 @@
                 <h4 class="sigle">Formateur indépendant en Data & Analyse de données</h4>
 
                 <h5 class="job-school">
-                    Data Bridge
-                    — <a href="https://databridge.wuaze.com"
+                    Data Bridge, <a href="https://databridge.wuaze.com"
                          target="_blank"
                          rel="noopener noreferrer">databridge.wuaze.com</a>
                 </h5>
@@ -126,7 +627,7 @@
                 <h6 class="time-location">
                     <span>
                         <i class="fas fa-calendar-alt" aria-hidden="true"></i>
-                        Depuis Juillet 2026 – Aujourd'hui
+                        Depuis juillet 2026
                     </span>
 
                     <span class="city">
@@ -138,45 +639,43 @@
                 <ul>
                     <li>
                         <span class="achievement">
-                            Conception et animation de formations pratiques en collecte,
-                            traitement, gestion, analyse et visualisation des données.
+                            J'anime des formations pratiques sur la collecte,
+                            le traitement et la visualisation des données.
                         </span>
                     </li>
 
                     <li>
                         <span class="achievement">
-                            Formation aux outils de collecte et d'enquête : KoboToolbox,
-                            CSPro, Google Forms et Microsoft Forms.
+                            Je forme aux outils d'enquête : KoboToolbox, CSPro,
+                            Google Forms et Microsoft Forms.
                         </span>
                     </li>
 
                     <li>
                         <span class="achievement">
-                            Formation au traitement et à l'exploitation des données avec
-                            Excel, Python, SQL et Talend Open Studio.
+                            Je couvre aussi le traitement des données avec Excel,
+                            Python, SQL et Talend Open Studio.
                         </span>
                     </li>
 
                     <li>
                         <span class="achievement">
-                            Accompagnement en analyse statistique avec R et IBM SPSS,
-                            ainsi qu'en visualisation et BI avec Power BI
-                            et Apache Superset.
+                            Côté statistiques, je propose des sessions sur R,
+                            IBM SPSS, Power BI et Apache Superset.
                         </span>
                     </li>
 
                     <li>
                         <span class="achievement">
-                            Initiation au Machine Learning avec Python, à la modélisation
-                            des données et aux méthodes de suivi-évaluation de projets
-                            et programmes.
+                            J'introduis au Machine Learning avec Python et aux
+                            méthodes de suivi-évaluation de projets.
                         </span>
                     </li>
 
                     <li>
                         <span class="achievement">
-                            Élaboration de supports pédagogiques, exercices pratiques,
-                            études de cas et accompagnement des apprenants dans leurs
+                            Je prépare les supports, les exercices et les cas
+                            pratiques, et j'accompagne les apprenants sur leurs
                             projets d'application.
                         </span>
                     </li>
@@ -184,6 +683,7 @@
 
                 <div class="dashed-hr"></div>
 
+                <!-- ANSD -->
                 <h4 class="sigle">Analyste de Données Junior</h4>
 
                 <h5 class="job-school">
@@ -193,7 +693,7 @@
                 <h6 class="time-location">
                     <span>
                         <i class="fas fa-calendar-alt" aria-hidden="true"></i>
-                        Oct. 2025 – Déc. 2025
+                        Oct. 2025 à déc. 2025
                     </span>
 
                     <span class="city">
@@ -205,31 +705,32 @@
                 <ul>
                     <li>
                         <span class="achievement">
-                            Coordination de la collecte de données socio-économiques
-                            auprès de 20 services publics et consolidation d'une
-                            base de données régionale.
+                            J'ai coordonné la collecte de données socio-économiques
+                            auprès de 20 services publics, puis consolidé la base
+                            régionale.
                         </span>
                     </li>
 
                     <li>
                         <span class="achievement">
-                            Participation à la mise en place de processus de
-                            nettoyage et de validation des données, contribuant
-                            à une réduction de 30 % des erreurs de saisie.
+                            J'ai participé au nettoyage et à la validation des
+                            données, ce qui a réduit d'environ 30 % les erreurs
+                            de saisie.
                         </span>
                     </li>
 
                     <li>
                         <span class="achievement">
-                            Contribution à la rédaction du Rapport sur la Situation
-                            Économique et Sociale (RSES) 2024 de la région de Diourbel.
+                            J'ai contribué à la rédaction du Rapport sur la
+                            Situation Économique et Sociale (RSES) 2024 pour la
+                            région de Diourbel.
                         </span>
                     </li>
                 </ul>
 
                 <div class="dashed-hr"></div>
 
-
+                <!-- INSEED -->
                 <h4 class="sigle">Assistant Statistique</h4>
 
                 <h5 class="job-school">
@@ -239,7 +740,7 @@
                 <h6 class="time-location">
                     <span>
                         <i class="fas fa-calendar-alt" aria-hidden="true"></i>
-                        Mai 2021 – Déc. 2021
+                        Mai 2021 à déc. 2021
                     </span>
 
                     <span class="city">
@@ -251,30 +752,29 @@
                 <ul>
                     <li>
                         <span class="achievement">
-                            Calcul et analyse des indices des prix à la consommation
-                            dans le cadre de la production des rapports statistiques.
+                            Je calculais et analysais les indices des prix à la
+                            consommation pour les rapports de l'Institut.
                         </span>
                     </li>
 
                     <li>
                         <span class="achievement">
-                            Présentation des résultats et des tendances économiques
-                            aux responsables et membres du comité de direction.
+                            Je présentais les résultats et les tendances
+                            économiques à la direction et au comité de pilotage.
                         </span>
                     </li>
 
                     <li>
                         <span class="achievement">
-                            Contribution à l'amélioration des méthodologies de
-                            collecte sur le terrain afin de réduire les délais
-                            de remontée de l'information.
+                            J'ai aussi travaillé sur les méthodologies de collecte
+                            terrain, pour accélérer la remontée des informations.
                         </span>
                     </li>
                 </ul>
 
                 <div class="dashed-hr"></div>
 
-
+                <!-- ANACM -->
                 <h4 class="sigle">Analyste de Données Aériennes</h4>
 
                 <h5 class="job-school">
@@ -284,7 +784,7 @@
                 <h6 class="time-location">
                     <span>
                         <i class="fas fa-calendar-alt" aria-hidden="true"></i>
-                        Juil. 2019 – Sept. 2019
+                        Juil. 2019 à sept. 2019
                     </span>
 
                     <span class="city">
@@ -296,15 +796,15 @@
                 <ul>
                     <li>
                         <span class="achievement">
-                            Réalisation d'une étude descriptive du trafic aérien
-                            national sur une période de 12 ans (2005–2017).
+                            J'ai mené une étude descriptive du trafic aérien
+                            national sur la période 2005-2017.
                         </span>
                     </li>
 
                     <li>
                         <span class="achievement">
-                            Analyse des tendances du trafic aérien et rédaction
-                            d'un rapport de synthèse destiné à la direction.
+                            J'ai analysé les tendances et rédigé un rapport de
+                            synthèse destiné à la direction.
                         </span>
                     </li>
                 </ul>
@@ -322,7 +822,7 @@
 
                 <h4 class="sigle">
                     <i class="fas fa-user-graduate fa-sm" aria-hidden="true"></i>
-                    Master 2 – Statistique et Informatique Décisionnelle
+                    Master 2 en Statistique et Informatique Décisionnelle
                 </h4>
 
                 <h5 class="job-school">
@@ -332,7 +832,7 @@
                 <h6 class="time-location">
                     <span>
                         <i class="fas fa-calendar-alt" aria-hidden="true"></i>
-                        2022 – 2025
+                        2022 à 2025
                     </span>
 
                     <span class="city">
@@ -344,18 +844,17 @@
                 <ul>
                     <li>
                         <span class="achievement">
-                            Mémoire de recherche : Analyse de survie du cancer
-                            de l'estomac au Sénégal.
+                            Mon mémoire portait sur l'analyse de survie du
+                            cancer de l'estomac au Sénégal.
                         </span>
                     </li>
                 </ul>
 
                 <div class="dashed-hr"></div>
 
-
                 <h4 class="sigle">
                     <i class="fas fa-user-graduate fa-sm" aria-hidden="true"></i>
-                    Licence Professionnelle – Mathématiques, Statistique et Informatique Décisionnelle
+                    Licence Professionnelle en Mathématiques, Statistique et Informatique Décisionnelle
                 </h4>
 
                 <h5 class="job-school">Université des Comores</h5>
@@ -363,7 +862,7 @@
                 <h6 class="time-location">
                     <span>
                         <i class="fas fa-calendar-alt" aria-hidden="true"></i>
-                        2019 – 2020
+                        2019 à 2020
                     </span>
 
                     <span class="city">
@@ -374,10 +873,9 @@
 
                 <div class="dashed-hr"></div>
 
-
                 <h4 class="sigle">
                     <i class="fas fa-user-graduate fa-sm" aria-hidden="true"></i>
-                    DUT – Statistique
+                    DUT en Statistique
                 </h4>
 
                 <h5 class="job-school">Université des Comores</h5>
@@ -385,7 +883,7 @@
                 <h6 class="time-location">
                     <span>
                         <i class="fas fa-calendar-alt" aria-hidden="true"></i>
-                        2017 – 2019
+                        2017 à 2019
                     </span>
 
                     <span class="city">
@@ -405,21 +903,25 @@
 
                 <div class="hr"></div>
 
-                <div class="language">
-                    <span class="language-item">Français</span>
-                    <progress max="100" value="85">85%</progress>
-                    <p class="level">Courant – langue de travail</p>
+                <div class="lang-row">
+                    <div class="lang-head">
+                        <span class="lang-name">Français</span>
+                        <span class="lang-level">Courant, langue de travail</span>
+                    </div>
+                    <progress max="100" value="85">85 %</progress>
                 </div>
 
-                <div class="language">
-                    <span class="language-item">Anglais</span>
-                    <progress max="100" value="60">60%</progress>
-                    <p class="level">Intermédiaire – lecture technique et veille</p>
+                <div class="lang-row">
+                    <div class="lang-head">
+                        <span class="lang-name">Anglais</span>
+                        <span class="lang-level">Intermédiaire, lecture technique et veille</span>
+                    </div>
+                    <progress max="100" value="60">60 %</progress>
                 </div>
             </div>
 
 
-            <!-- SOFT SKILLS -->
+            <!-- QUALITES -->
             <div class="subsection">
                 <h2 class="subtitle">
                     <i class="fas fa-rocket fa-sm" aria-hidden="true"></i>
@@ -428,33 +930,32 @@
 
                 <div class="hr"></div>
 
-                <div class="interest py-1">
+                <div class="interest">
                     <i class="fas fa-lightbulb" aria-hidden="true"></i>
                     <span>Curiosité intellectuelle</span>
                 </div>
 
-                <div class="interest py-1">
+                <div class="interest">
                     <i class="fas fa-chart-line" aria-hidden="true"></i>
                     <span>Esprit d'analyse et de synthèse</span>
                 </div>
 
-                <div class="interest py-1">
+                <div class="interest">
                     <i class="fas fa-comments" aria-hidden="true"></i>
                     <span>Communication et vulgarisation des résultats</span>
                 </div>
 
-                <div class="interest py-1">
+                <div class="interest">
                     <i class="fas fa-book-reader" aria-hidden="true"></i>
-                    <span>Veille technologique : Data Science et IA</span>
+                    <span>Veille sur la Data Science et l'IA</span>
                 </div>
 
-                <div class="interest py-1">
+                <div class="interest">
                     <i class="fas fa-running" aria-hidden="true"></i>
                     <span>Sport et endurance</span>
                 </div>
             </div>
 
-            <div class="clr"></div>
         </section>
 
 
@@ -477,7 +978,7 @@
                 <h6 class="time-location">
                     <span>
                         <i class="fas fa-calendar-alt" aria-hidden="true"></i>
-                        Déc. 2024 – Avr. 2025
+                        Déc. 2024 à avr. 2025
                     </span>
 
                     <span class="city">
@@ -497,27 +998,26 @@
                 </span>
 
                 <p class="description">
-                    Mémoire de Master 2 fondé sur l'analyse rétrospective
-                    de données portant sur 337 patients et couvrant une
-                    période de 13 ans.
+                    Ce mémoire de Master 2 repose sur une analyse rétrospective
+                    de 337 patients suivis sur 13 ans.
                 </p>
 
                 <ul>
                     <li class="achievement">
-                        Application des méthodes de Kaplan–Meier et du modèle
-                        de régression de Cox pour étudier la survie et identifier
-                        les facteurs pronostiques.
+                        J'ai appliqué les méthodes de Kaplan-Meier et le modèle
+                        de Cox pour étudier la survie et identifier les facteurs
+                        pronostiques.
                     </li>
 
                     <li class="achievement">
-                        Étude comparative de modèles de Machine Learning
-                        appliqués à l'analyse de survie : Random Survival Forest
-                        et Gradient Boosting.
+                        J'ai comparé deux approches de Machine Learning : Random
+                        Survival Forest et Gradient Boosting.
                     </li>
 
                     <li class="achievement">
-                        Évaluation des performances prédictives et interprétation
-                        des résultats dans le contexte des données étudiées.
+                        L'objectif était d'évaluer leur capacité prédictive et
+                        d'interpréter les résultats dans le contexte des données
+                        sénégalaises.
                     </li>
                 </ul>
             </div>
@@ -532,11 +1032,8 @@
 
                 <div class="hr"></div>
 
-
                 <!-- SUPERSTORE -->
-                <h4 class="sigle">
-                    Superstore Business Intelligence Dashboard
-                </h4>
+                <h4 class="sigle">Superstore Business Intelligence Dashboard</h4>
 
                 <span class="item">
                     <i class="fab fa-github" aria-hidden="true"></i>
@@ -549,20 +1046,18 @@
                 </span>
 
                 <p class="description">
-                    Conception d'une solution de Business Intelligence
-                    pour analyser la performance commerciale, les ventes,
-                    la rentabilité et les segments de clientèle.
+                    Un projet de Business Intelligence autour de la performance
+                    commerciale : ventes, rentabilité, segments de clients.
                 </p>
 
                 <ul>
                     <li class="achievement">
-                        Modélisation des données, définition des KPI et
-                        conception de tableaux de bord interactifs.
+                        J'ai conçu la modélisation des données, défini les KPI
+                        et réalisé les tableaux de bord interactifs.
                     </li>
                 </ul>
 
                 <div class="dashed-hr"></div>
-
 
                 <!-- NYC TAXI -->
                 <h4 class="sigle">NYC Taxi Data Analytics</h4>
@@ -578,21 +1073,18 @@
                 </span>
 
                 <p class="description">
-                    Analyse des trajets de taxis jaunes à New York
-                    pour étudier les tendances de mobilité, les volumes
-                    de déplacements et la demande selon les périodes.
+                    Analyse des trajets de taxis jaunes à New York pour comprendre
+                    la mobilité et la demande selon les périodes.
                 </p>
 
                 <ul>
                     <li class="achievement">
-                        Extraction, préparation et analyse des données
-                        avec SQL, PostgreSQL et Python, accompagnées
-                        de visualisations décisionnelles.
+                        Extraction, préparation et analyse avec SQL, PostgreSQL
+                        et Python, puis visualisations pour l'aide à la décision.
                     </li>
                 </ul>
 
                 <div class="dashed-hr"></div>
-
 
                 <!-- CUSTOMER CHURN -->
                 <h4 class="sigle">Customer Churn Analytics</h4>
@@ -608,20 +1100,18 @@
                 </span>
 
                 <p class="description">
-                    Analyse du désabonnement client dans le secteur
-                    des télécommunications : identification des profils
-                    à risque, facteurs de churn et pistes de fidélisation.
+                    Étude du désabonnement dans les télécoms : qui part, pourquoi,
+                    et comment fidéliser.
                 </p>
 
                 <ul>
                     <li class="achievement">
-                        Analyse statistique, segmentation de la clientèle
-                        et exploration de modèles de Machine Learning.
+                        Segmentation de la clientèle et exploration de quelques
+                        modèles de Machine Learning.
                     </li>
                 </ul>
 
                 <div class="dashed-hr"></div>
-
 
                 <!-- ECOMMERCE -->
                 <h4 class="sigle">E-commerce Sales Analytics</h4>
@@ -637,20 +1127,19 @@
                 </span>
 
                 <p class="description">
-                    Analyse des ventes d'une boutique en ligne afin
-                    d'identifier les tendances commerciales, les produits
-                    performants et les comportements des clients.
+                    Analyse des ventes d'une boutique en ligne pour repérer les
+                    tendances, les produits qui marchent et les comportements
+                    d'achat.
                 </p>
 
                 <ul>
                     <li class="achievement">
-                        Transformation des données transactionnelles
-                        en indicateurs clés et recommandations opérationnelles.
+                        Transformation des données transactionnelles en
+                        indicateurs clés et en recommandations concrètes.
                     </li>
                 </ul>
 
                 <div class="dashed-hr"></div>
-
 
                 <!-- HOTEL BOOKING -->
                 <h4 class="sigle">Hotel Booking Analytics</h4>
@@ -666,16 +1155,14 @@
                 </span>
 
                 <p class="description">
-                    Analyse des données de réservation de deux établissements
-                    hôteliers (Resort Hotel et City Hotel), avec un intérêt
-                    particulier pour les annulations et les comportements
-                    de réservation.
+                    Analyse des réservations de deux hôtels (Resort et City),
+                    avec un focus sur les annulations et la gestion des capacités.
                 </p>
 
                 <ul>
                     <li class="achievement">
-                        Identification des facteurs associés aux annulations
-                        et des pistes d'amélioration de la gestion des capacités.
+                        Identification des facteurs associés aux annulations et
+                        pistes d'amélioration pour la gestion des capacités.
                     </li>
                 </ul>
             </div>
@@ -690,100 +1177,98 @@
 
                 <div class="hr"></div>
 
-                <div id="skillset">
+                <h3 style="margin: 0 0 16px; font-size: 0.9rem; font-weight: 700; color: var(--text);">
+                    Langages & Analyse de données
+                </h3>
 
-                    <h3>Langages & Analyse de données</h3>
-
-                    <div class="language">
-                        <span class="skill-item">
-                            Python
-                            <progress max="100" value="70">70%</progress>
-                        </span>
+                <div class="skill-bar">
+                    <div class="skill-head">
+                        <span>Python</span>
+                        <span>70 %</span>
                     </div>
+                    <progress max="100" value="70">70 %</progress>
+                </div>
 
-                    <div class="language">
-                        <span class="skill-item">
-                            SQL (PostgreSQL, MySQL)
-                            <progress max="100" value="60">60%</progress>
-                        </span>
+                <div class="skill-bar">
+                    <div class="skill-head">
+                        <span>SQL (PostgreSQL, MySQL)</span>
+                        <span>60 %</span>
                     </div>
+                    <progress max="100" value="60">60 %</progress>
+                </div>
 
-                    <div class="language">
-                        <span class="skill-item">
-                            Power BI (DAX, dashboards)
-                            <progress max="100" value="80">80%</progress>
-                        </span>
+                <div class="skill-bar">
+                    <div class="skill-head">
+                        <span>Power BI (DAX, dashboards)</span>
+                        <span>80 %</span>
                     </div>
+                    <progress max="100" value="80">80 %</progress>
+                </div>
 
-                    <div class="language">
-                        <span class="skill-item">
-                            Machine Learning
-                            <progress max="100" value="75">75%</progress>
-                        </span>
+                <div class="skill-bar">
+                    <div class="skill-head">
+                        <span>Machine Learning</span>
+                        <span>75 %</span>
                     </div>
+                    <progress max="100" value="75">75 %</progress>
+                </div>
 
-                    <div class="language">
-                        <span class="skill-item">
-                            LaTeX
-                            <progress max="100" value="70">70%</progress>
-                        </span>
+                <div class="skill-bar">
+                    <div class="skill-head">
+                        <span>LaTeX</span>
+                        <span>70 %</span>
                     </div>
+                    <progress max="100" value="70">70 %</progress>
+                </div>
 
-                    <div class="dashed-hr"></div>
+                <div class="dashed-hr"></div>
 
+                <div class="skillset">
+                    <h3>Statistiques & Modélisation</h3>
+                    <ul>
+                        <li class="skill-item">Régression de Cox</li>
+                        <li class="skill-item">Régression logistique</li>
+                        <li class="skill-item">Analyse de survie (Kaplan-Meier)</li>
+                        <li class="skill-item">Random Forest</li>
+                        <li class="skill-item">Gradient Boosting</li>
+                    </ul>
+                </div>
 
-                    <div class="skillset">
-                        <h3>Statistiques & Modélisation</h3>
-                        <ul>
-                            <li class="skill-item">Régression de Cox</li>
-                            <li class="skill-item">Régression logistique</li>
-                            <li class="skill-item">Analyse de survie (Kaplan–Meier)</li>
-                            <li class="skill-item">Random Forest</li>
-                            <li class="skill-item">Gradient Boosting</li>
-                        </ul>
-                    </div>
+                <div class="skillset">
+                    <h3>Visualisation & Business Intelligence</h3>
+                    <ul>
+                        <li class="skill-item">Power BI</li>
+                        <li class="skill-item">DAX et Power Query</li>
+                        <li class="skill-item">Matplotlib</li>
+                        <li class="skill-item">Seaborn</li>
+                        <li class="skill-item">Apache Superset</li>
+                    </ul>
+                </div>
 
+                <div class="skillset">
+                    <h3>ETL & Collecte de données</h3>
+                    <ul>
+                        <li class="skill-item">Talend Open Studio</li>
+                        <li class="skill-item">KoboToolbox</li>
+                        <li class="skill-item">SPSS</li>
+                    </ul>
+                </div>
 
-                    <div class="skillset">
-                        <h3>Visualisation & Business Intelligence</h3>
-                        <ul>
-                            <li class="skill-item">Power BI</li>
-                            <li class="skill-item">DAX et Power Query</li>
-                            <li class="skill-item">Matplotlib</li>
-                            <li class="skill-item">Seaborn</li>
-                            <li class="skill-item">Apache Superset</li>
-                        </ul>
-                    </div>
+                <div class="skillset">
+                    <h3>Bureautique</h3>
+                    <ul>
+                        <li class="skill-item">Excel avancé</li>
+                        <li class="skill-item">Microsoft Access</li>
+                        <li class="skill-item">PowerPoint</li>
+                    </ul>
+                </div>
 
-
-                    <div class="skillset">
-                        <h3>ETL & Collecte de données</h3>
-                        <ul>
-                            <li class="skill-item">Talend Open Studio</li>
-                            <li class="skill-item">KoboToolbox</li>
-                            <li class="skill-item">SPSS</li>
-                        </ul>
-                    </div>
-
-
-                    <div class="skillset">
-                        <h3>Bureautique</h3>
-                        <ul>
-                            <li class="skill-item">Excel avancé</li>
-                            <li class="skill-item">Microsoft Access</li>
-                            <li class="skill-item">PowerPoint</li>
-                        </ul>
-                    </div>
-
-
-                    <div class="skillset">
-                        <h3>Versionnement & Collaboration</h3>
-                        <ul>
-                            <li class="skill-item">Git</li>
-                            <li class="skill-item">GitHub</li>
-                        </ul>
-                    </div>
-
+                <div class="skillset">
+                    <h3>Versionnement & Collaboration</h3>
+                    <ul>
+                        <li class="skill-item">Git</li>
+                        <li class="skill-item">GitHub</li>
+                    </ul>
                 </div>
             </div>
 
@@ -804,13 +1289,10 @@
                 </p>
 
                 <span class="author">W. Edwards Deming</span>
-
-                <div class="clr"></div>
             </div>
 
         </section>
 
-        <div class="clr"></div>
     </main>
 
 
