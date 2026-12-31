@@ -11,7 +11,7 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.11.2/css/all.css">
 
     <title>Ahmed Sefdine | Data Analyst & Business Intelligence Analyst</title>
@@ -20,289 +20,480 @@
         *, *::before, *::after { box-sizing: border-box; }
 
         :root {
-            --bg: #eef2f7;
+            --bg: #f7f5f0;
             --card: #ffffff;
-            --text: #1e293b;
+            --ink: #0f172a;
+            --ink-2: #334155;
             --muted: #64748b;
-            --accent: #0f766e;
-            --accent-2: #0d9488;
-            --accent-soft: #ccfbf1;
-            --border: #e2e8f0;
-            --radius: 16px;
-            --shadow: 0 1px 2px rgba(15, 23, 42, .04), 0 8px 24px rgba(15, 23, 42, .06);
-            --shadow-hover: 0 2px 4px rgba(15, 23, 42, .06), 0 16px 40px rgba(15, 23, 42, .10);
+            --gold: #b8935a;
+            --gold-dark: #8a6b3f;
+            --gold-light: #d4b483;
+            --gold-soft: #f5ede0;
+            --emerald: #0f766e;
+            --border: #e8e3d9;
+            --border-soft: #f0ece4;
+            --radius: 18px;
+            --radius-sm: 12px;
+            --shadow-sm: 0 1px 2px rgba(15, 23, 42, .04);
+            --shadow: 0 4px 24px rgba(15, 23, 42, .06);
+            --shadow-lg: 0 20px 50px rgba(15, 23, 42, .12);
+            --serif: 'Playfair Display', 'Georgia', serif;
+            --sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
         }
 
         html { scroll-behavior: smooth; }
 
         body {
             margin: 0;
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            font-family: var(--sans);
             background: var(--bg);
-            color: var(--text);
+            color: var(--ink);
             line-height: 1.65;
             font-size: 15px;
             -webkit-font-smoothing: antialiased;
             -moz-osx-font-smoothing: grayscale;
+            font-feature-settings: "kern" 1, "liga" 1;
         }
 
+        /* ---------- LAYOUT ---------- */
         .main-wrapper {
-            max-width: 1200px;
+            max-width: 1240px;
             margin: 0 auto;
-            padding: 32px 24px 48px;
+            padding: 36px 28px 56px;
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 28px;
+            gap: 32px;
             align-items: start;
         }
 
-        .clr { display: none; }
-
-        /* ---------- HEADER ---------- */
-        #main-header {
-            grid-column: 1 / -1;
-            background: var(--card);
-            border-radius: var(--radius);
-            box-shadow: var(--shadow);
-            padding: 34px 36px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 36px;
-            position: relative;
-            overflow: hidden;
-            border: 1px solid var(--border);
-        }
-
-        #main-header::before {
-            content: "";
-            position: absolute;
-            top: 0; left: 0; right: 0;
-            height: 4px;
-            background: linear-gradient(90deg, var(--accent-2), #14b8a6, #5eead4);
-        }
-
-        #main-header .left { flex: 1; min-width: 0; }
-        #main-header .right { flex-shrink: 0; }
-
-        #main-header h1 {
-            margin: 0 0 18px;
-            font-size: 2.1rem;
-            font-weight: 800;
-            letter-spacing: -0.025em;
-            color: var(--text);
-            line-height: 1.15;
-        }
-
-        #navbar ul {
-            list-style: none;
-            padding: 0;
-            margin: 0;
-            display: flex;
-            flex-wrap: wrap;
-            gap: 10px 22px;
-        }
-
-        #navbar .item {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            font-size: 0.88rem;
-            color: var(--muted);
-        }
-
-        #navbar .item i {
-            color: var(--accent-2);
-            width: 16px;
-            text-align: center;
-            font-size: 0.85rem;
-        }
-
-        #navbar .item a {
-            color: var(--muted);
-            text-decoration: none;
-            transition: color .2s ease, border-color .2s ease;
-            border-bottom: 1px solid transparent;
-            padding-bottom: 1px;
-        }
-
-        #navbar .item a:hover {
-            color: var(--accent);
-            border-bottom-color: var(--accent);
-        }
-
-        #main-header .right img {
-            width: 130px;
-            height: 130px;
-            border-radius: 50%;
-            object-fit: cover;
-            border: 4px solid var(--accent-soft);
-            box-shadow: 0 10px 28px rgba(15, 118, 110, .20);
-            display: block;
-        }
-
-        /* ---------- COLONNES ---------- */
         .left-side, .right-side {
             display: flex;
             flex-direction: column;
-            gap: 28px;
+            gap: 32px;
             min-width: 0;
         }
 
-        /* ---------- CARTES ---------- */
-        .subsection {
-            background: var(--card);
-            border-radius: var(--radius);
-            box-shadow: var(--shadow);
-            padding: 28px 30px;
-            border: 1px solid var(--border);
-            transition: box-shadow .25s ease, transform .25s ease;
+        /* ---------- HERO ---------- */
+        .hero {
+            grid-column: 1 / -1;
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 48px;
+            align-items: center;
+            background: linear-gradient(135deg, #0a1428 0%, #16233d 55%, #1a2b47 100%);
+            border-radius: 24px;
+            padding: 56px 60px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 24px 60px rgba(15, 23, 42, .25);
+            color: #fff;
         }
 
-        .subsection:hover {
-            box-shadow: var(--shadow-hover);
+        .hero::before {
+            content: "";
+            position: absolute;
+            top: -140px; right: -120px;
+            width: 460px; height: 460px;
+            background: radial-gradient(circle, rgba(212, 180, 131, .28), transparent 65%);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .hero::after {
+            content: "";
+            position: absolute;
+            bottom: -180px; left: -140px;
+            width: 420px; height: 420px;
+            background: radial-gradient(circle, rgba(16, 185, 129, .14), transparent 65%);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .hero-content { position: relative; z-index: 1; min-width: 0; }
+
+        .hero-kicker {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 0.72rem;
+            font-weight: 600;
+            letter-spacing: 0.22em;
+            text-transform: uppercase;
+            color: var(--gold-light);
+            margin-bottom: 20px;
+            animation: fadeUp .7s ease .05s backwards;
+        }
+
+        .hero-kicker::before {
+            content: "";
+            width: 32px;
+            height: 1px;
+            background: var(--gold-light);
+            display: block;
+        }
+
+        .hero h1 {
+            font-family: var(--serif);
+            font-size: 3.2rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            margin: 0 0 16px;
+            line-height: 1.05;
+            color: #fff;
+            animation: fadeUp .7s ease .15s backwards;
+        }
+
+        .hero h1 .accent {
+            color: var(--gold-light);
+            font-style: italic;
+            font-weight: 600;
+        }
+
+        .hero-sub {
+            font-size: 1.02rem;
+            color: rgba(255, 255, 255, .72);
+            max-width: 520px;
+            margin: 0 0 30px;
+            line-height: 1.7;
+            animation: fadeUp .7s ease .25s backwards;
+        }
+
+        .hero-contact {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            animation: fadeUp .7s ease .35s backwards;
+        }
+
+        .hero-contact a,
+        .hero-contact span {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.82rem;
+            color: rgba(255, 255, 255, .82);
+            text-decoration: none;
+            padding: 8px 14px;
+            background: rgba(255, 255, 255, .06);
+            border: 1px solid rgba(255, 255, 255, .12);
+            border-radius: 999px;
+            transition: background .25s ease, border-color .25s ease, color .25s ease, transform .25s ease;
+            backdrop-filter: blur(6px);
+        }
+
+        .hero-contact a:hover {
+            background: rgba(212, 180, 131, .18);
+            border-color: rgba(212, 180, 131, .45);
+            color: #fff;
             transform: translateY(-1px);
         }
 
-        .subtitle {
-            margin: 0;
-            font-size: 0.78rem;
-            font-weight: 700;
-            letter-spacing: 0.09em;
-            text-transform: uppercase;
-            color: var(--accent);
-            display: flex;
-            align-items: center;
-            gap: 9px;
-        }
-
-        .subtitle i {
-            color: var(--accent-2);
+        .hero-contact i {
+            color: var(--gold-light);
             font-size: 0.85rem;
         }
 
-        .hr {
-            width: 44px;
-            height: 3px;
-            background: var(--accent-2);
-            border-radius: 2px;
-            margin: 12px 0 20px;
+        .hero-avatar {
+            position: relative;
+            z-index: 1;
+            animation: fadeIn 1s ease .3s backwards;
         }
 
-        .dashed-hr {
-            border-top: 1px dashed var(--border);
-            margin: 22px 0;
+        .hero-avatar img {
+            width: 168px;
+            height: 168px;
+            border-radius: 50%;
+            object-fit: cover;
+            display: block;
+            border: 2px solid rgba(212, 180, 131, .55);
+            box-shadow:
+                0 0 0 10px rgba(212, 180, 131, .10),
+                0 0 0 20px rgba(212, 180, 131, .05),
+                0 24px 55px rgba(0, 0, 0, .45);
+        }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(14px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(.96); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        /* ---------- CARDS / SECTIONS ---------- */
+        .subsection {
+            background: var(--card);
+            border-radius: var(--radius);
+            padding: 30px 32px;
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow);
+            transition: box-shadow .3s ease, transform .3s ease, border-color .3s ease;
+        }
+
+        .subsection:hover {
+            box-shadow: var(--shadow-lg);
+            transform: translateY(-2px);
+            border-color: var(--gold-light);
+        }
+
+        /* ---------- SECTION HEAD ---------- */
+        .section-head {
+            display: flex;
+            align-items: baseline;
+            gap: 14px;
+            margin-bottom: 24px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid var(--border-soft);
+            position: relative;
+        }
+
+        .section-head::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: -1px;
+            width: 42px;
+            height: 2px;
+            background: linear-gradient(90deg, var(--gold), var(--gold-light));
+            border-radius: 2px;
+        }
+
+        .section-num {
+            font-family: var(--serif);
+            font-size: 1rem;
+            font-weight: 600;
+            font-style: italic;
+            color: var(--gold);
+            letter-spacing: 0.02em;
+        }
+
+        .section-title {
+            font-family: var(--serif);
+            font-size: 1.55rem;
+            font-weight: 600;
+            color: var(--ink);
+            margin: 0;
+            letter-spacing: -0.01em;
+            line-height: 1.2;
         }
 
         /* ---------- TEXTE ---------- */
         .job-desc {
-            color: var(--text);
-            font-size: 0.94rem;
+            color: var(--ink-2);
+            font-size: 0.95rem;
             margin: 0;
-            line-height: 1.75;
+            line-height: 1.8;
+            text-align: justify;
+            hyphens: auto;
         }
 
-        .sigle {
-            margin: 0 0 6px;
-            font-size: 1.03rem;
-            font-weight: 700;
-            color: var(--text);
-            line-height: 1.35;
+        /* ---------- TIMELINE ---------- */
+        .timeline {
+            position: relative;
+            padding-left: 30px;
         }
 
-        .sigle i {
-            color: var(--accent-2);
-            font-size: 0.85rem;
-            margin-right: 4px;
+        .timeline::before {
+            content: "";
+            position: absolute;
+            left: 7px;
+            top: 10px;
+            bottom: 10px;
+            width: 1.5px;
+            background: linear-gradient(180deg, var(--gold) 0%, var(--gold-light) 40%, transparent 100%);
         }
 
-        .job-school {
-            margin: 0 0 8px;
-            font-size: 0.92rem;
-            font-weight: 500;
-            color: var(--accent);
-            line-height: 1.45;
+        .timeline-item {
+            position: relative;
+            padding-bottom: 30px;
         }
 
-        .job-school a {
-            color: var(--accent-2);
-            text-decoration: none;
-            border-bottom: 1px dashed var(--accent-2);
-            transition: border-color .2s;
+        .timeline-item:last-child { padding-bottom: 0; }
+
+        .timeline-marker {
+            position: absolute;
+            left: -30px;
+            top: 6px;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: var(--card);
+            border: 2px solid var(--gold);
+            box-shadow: 0 0 0 5px rgba(184, 147, 90, .12);
         }
 
-        .job-school a:hover { border-bottom-style: solid; }
+        .timeline-item:last-child .timeline-marker {
+            background: var(--gold);
+            box-shadow: 0 0 0 5px rgba(184, 147, 90, .20);
+        }
 
-        .time-location {
+        .timeline-meta {
             display: flex;
             flex-wrap: wrap;
-            gap: 6px 18px;
-            margin: 0 0 14px;
-            font-size: 0.81rem;
-            font-weight: 400;
-            color: var(--muted);
+            gap: 8px;
+            margin-bottom: 10px;
         }
 
-        .time-location span {
+        .badge-date,
+        .badge-loc {
             display: inline-flex;
             align-items: center;
             gap: 6px;
-        }
-
-        .time-location i {
-            color: var(--accent-2);
-            font-size: 0.78rem;
-        }
-
-        .subsection ul {
-            margin: 0;
-            padding-left: 18px;
-            font-size: 0.91rem;
-            line-height: 1.65;
-        }
-
-        .subsection ul li {
-            margin-bottom: 8px;
-            padding-left: 2px;
-        }
-
-        .subsection ul li::marker { color: var(--accent-2); }
-
-        .achievement { display: inline; }
-
-        .description {
-            font-size: 0.91rem;
-            color: var(--text);
-            margin: 10px 0 12px;
-            line-height: 1.65;
-        }
-
-        /* ---------- LIENS GITHUB ---------- */
-        .item {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            font-size: 0.84rem;
-            margin: 4px 0 10px;
-        }
-
-        .item i { color: var(--text); font-size: 0.95rem; }
-
-        .item a {
-            color: var(--accent-2);
-            text-decoration: none;
+            font-size: 0.74rem;
             font-weight: 500;
-            border-bottom: 1px dashed var(--accent-2);
-            transition: color .2s, border-color .2s;
+            letter-spacing: 0.02em;
+            padding: 4px 11px;
+            border-radius: 999px;
         }
 
-        .item a:hover {
-            color: var(--accent);
+        .badge-date {
+            color: var(--gold-dark);
+            background: var(--gold-soft);
+            border: 1px solid rgba(184, 147, 90, .22);
+        }
+
+        .badge-loc {
+            color: var(--muted);
+            background: #f4f4f2;
+            border: 1px solid var(--border-soft);
+        }
+
+        .badge-date i,
+        .badge-loc i {
+            font-size: 0.7rem;
+            color: currentColor;
+        }
+
+        .exp-title {
+            font-family: var(--serif);
+            font-size: 1.18rem;
+            font-weight: 600;
+            color: var(--ink);
+            margin: 0 0 4px;
+            line-height: 1.3;
+            letter-spacing: -0.005em;
+        }
+
+        .exp-org {
+            font-size: 0.9rem;
+            color: var(--gold-dark);
+            margin: 0 0 14px;
+            font-weight: 500;
+        }
+
+        .exp-org a {
+            color: var(--gold);
+            text-decoration: none;
+            border-bottom: 1px dashed var(--gold-light);
+            transition: border-color .2s, color .2s;
+        }
+
+        .exp-org a:hover {
+            color: var(--gold-dark);
             border-bottom-style: solid;
         }
 
-        /* ---------- LANGUES ---------- */
-        .lang-row { margin-bottom: 16px; }
+        .exp-list {
+            margin: 0;
+            padding-left: 18px;
+            font-size: 0.91rem;
+            line-height: 1.7;
+            color: var(--ink-2);
+        }
+
+        .exp-list li {
+            margin-bottom: 8px;
+            padding-left: 4px;
+        }
+
+        .exp-list li::marker {
+            color: var(--gold);
+        }
+
+        .exp-list li:last-child { margin-bottom: 0; }
+
+        /* ---------- FORMATION ---------- */
+        .formation-item {
+            display: flex;
+            gap: 16px;
+            padding: 18px 20px;
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--border-soft);
+            background: linear-gradient(135deg, #ffffff 0%, #fdfbf7 100%);
+            transition: border-color .25s ease, transform .25s ease, box-shadow .25s ease;
+            margin-bottom: 12px;
+        }
+
+        .formation-item:last-child { margin-bottom: 0; }
+
+        .formation-item:hover {
+            border-color: var(--gold-light);
+            transform: translateY(-1px);
+            box-shadow: 0 6px 20px rgba(184, 147, 90, .10);
+        }
+
+        .formation-icon {
+            width: 42px;
+            height: 42px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, var(--gold), var(--gold-light));
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            flex-shrink: 0;
+            box-shadow: 0 4px 12px rgba(184, 147, 90, .28);
+        }
+
+        .formation-body { flex: 1; min-width: 0; }
+
+        .formation-title {
+            font-family: var(--serif);
+            font-size: 1.02rem;
+            font-weight: 600;
+            color: var(--ink);
+            margin: 0 0 4px;
+            line-height: 1.35;
+        }
+
+        .formation-org {
+            font-size: 0.86rem;
+            color: var(--gold-dark);
+            font-weight: 500;
+            margin: 0 0 6px;
+        }
+
+        .formation-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            font-size: 0.79rem;
+            color: var(--muted);
+        }
+
+        .formation-meta span {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .formation-meta i {
+            color: var(--gold);
+            font-size: 0.72rem;
+        }
+
+        .formation-note {
+            margin: 8px 0 0;
+            font-size: 0.87rem;
+            color: var(--ink-2);
+            line-height: 1.6;
+        }
+
+        /* ---------- LANGUES & PROGRESS ---------- */
+        .lang-row { margin-bottom: 18px; }
         .lang-row:last-child { margin-bottom: 0; }
 
         .lang-head {
@@ -310,49 +501,245 @@
             justify-content: space-between;
             align-items: baseline;
             gap: 12px;
-            margin-bottom: 6px;
+            margin-bottom: 8px;
         }
 
         .lang-name {
+            font-family: var(--serif);
             font-weight: 600;
-            font-size: 0.92rem;
+            font-size: 1.02rem;
+            color: var(--ink);
         }
 
         .lang-level {
             font-size: 0.78rem;
             color: var(--muted);
-            text-align: right;
+            font-style: italic;
         }
 
         progress {
             width: 100%;
-            height: 8px;
+            height: 6px;
             -webkit-appearance: none;
             appearance: none;
             border: none;
             border-radius: 999px;
             overflow: hidden;
-            background: #e2e8f0;
+            background: var(--border-soft);
             display: block;
         }
 
         progress::-webkit-progress-bar {
-            background: #e2e8f0;
+            background: var(--border-soft);
             border-radius: 999px;
         }
 
         progress::-webkit-progress-value {
-            background: linear-gradient(90deg, var(--accent-2), #5eead4);
+            background: linear-gradient(90deg, var(--gold), var(--gold-light));
             border-radius: 999px;
         }
 
         progress::-moz-progress-bar {
-            background: linear-gradient(90deg, var(--accent-2), #5eead4);
+            background: linear-gradient(90deg, var(--gold), var(--gold-light));
             border-radius: 999px;
         }
 
-        /* ---------- COMPÉTENCES EN BARRES ---------- */
-        .skill-bar { margin-bottom: 16px; }
+        /* ---------- QUALITÉS ---------- */
+        .interest {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 11px 0;
+            font-size: 0.93rem;
+            color: var(--ink-2);
+            border-bottom: 1px solid var(--border-soft);
+        }
+
+        .interest:last-child { border-bottom: none; padding-bottom: 0; }
+        .interest:first-child { padding-top: 0; }
+
+        .interest i {
+            color: var(--gold);
+            width: 22px;
+            text-align: center;
+            font-size: 0.92rem;
+            flex-shrink: 0;
+        }
+
+        /* ---------- PROJECTS ---------- */
+        .project {
+            padding: 18px 20px;
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--border-soft);
+            background: linear-gradient(135deg, #ffffff 0%, #fdfbf7 100%);
+            margin-bottom: 14px;
+            transition: border-color .25s ease, transform .25s ease, box-shadow .25s ease;
+            position: relative;
+        }
+
+        .project:last-child { margin-bottom: 0; }
+
+        .project::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 18px;
+            bottom: 18px;
+            width: 3px;
+            border-radius: 3px;
+            background: var(--gold);
+            opacity: 0;
+            transition: opacity .25s ease;
+        }
+
+        .project:hover {
+            border-color: var(--gold-light);
+            transform: translateY(-1px);
+            box-shadow: 0 6px 22px rgba(184, 147, 90, .12);
+        }
+
+        .project:hover::before { opacity: 1; }
+
+        .project-title {
+            font-family: var(--serif);
+            font-size: 1.05rem;
+            font-weight: 600;
+            color: var(--ink);
+            margin: 0 0 8px;
+            line-height: 1.35;
+        }
+
+        .project-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            font-size: 0.79rem;
+            font-weight: 500;
+            color: var(--gold-dark);
+            text-decoration: none;
+            padding: 4px 11px;
+            background: var(--gold-soft);
+            border: 1px solid rgba(184, 147, 90, .22);
+            border-radius: 999px;
+            margin-bottom: 10px;
+            transition: background .2s, color .2s, border-color .2s;
+        }
+
+        .project-link:hover {
+            background: var(--gold);
+            color: #fff;
+            border-color: var(--gold);
+        }
+
+        .project-link i { font-size: 0.82rem; }
+
+        .project-desc {
+            font-size: 0.89rem;
+            color: var(--ink-2);
+            margin: 0 0 10px;
+            line-height: 1.65;
+        }
+
+        .project-list {
+            margin: 0;
+            padding-left: 16px;
+            font-size: 0.86rem;
+            line-height: 1.65;
+            color: var(--ink-2);
+        }
+
+        .project-list li::marker { color: var(--gold); }
+
+        /* ---------- CERTIFICATIONS ---------- */
+        .cert-card {
+            display: flex;
+            gap: 16px;
+            padding: 20px;
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--border-soft);
+            background: linear-gradient(135deg, #ffffff 0%, #fbf7ee 100%);
+            transition: border-color .25s ease, transform .25s ease, box-shadow .25s ease;
+            margin-bottom: 14px;
+        }
+
+        .cert-card:last-child { margin-bottom: 0; }
+
+        .cert-card:hover {
+            border-color: var(--gold-light);
+            transform: translateY(-1px);
+            box-shadow: 0 8px 26px rgba(184, 147, 90, .14);
+        }
+
+        .cert-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, var(--gold), var(--gold-light));
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            flex-shrink: 0;
+            box-shadow: 0 6px 16px rgba(184, 147, 90, .30);
+        }
+
+        .cert-body { flex: 1; min-width: 0; }
+
+        .cert-title {
+            font-family: var(--serif);
+            font-size: 1.05rem;
+            font-weight: 600;
+            color: var(--ink);
+            margin: 0 0 4px;
+            line-height: 1.35;
+        }
+
+        .cert-org {
+            font-size: 0.86rem;
+            color: var(--gold-dark);
+            font-weight: 500;
+            margin: 0 0 8px;
+        }
+
+        .cert-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.72rem;
+            font-weight: 500;
+            color: var(--emerald);
+            background: #ecfdf5;
+            border: 1px solid rgba(15, 118, 110, .18);
+            padding: 3px 10px;
+            border-radius: 999px;
+        }
+
+        .cert-tag i { font-size: 0.68rem; }
+
+        /* ---------- SKILLS ---------- */
+        .skills-block { margin-bottom: 22px; }
+
+        .skills-block-title {
+            font-family: var(--serif);
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--ink);
+            margin: 0 0 14px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .skills-block-title::before {
+            content: "";
+            width: 3px;
+            height: 16px;
+            background: linear-gradient(180deg, var(--gold), var(--gold-light));
+            border-radius: 2px;
+        }
+
+        .skill-bar { margin-bottom: 14px; }
         .skill-bar:last-child { margin-bottom: 0; }
 
         .skill-head {
@@ -360,39 +747,42 @@
             justify-content: space-between;
             align-items: baseline;
             gap: 12px;
-            margin-bottom: 6px;
+            margin-bottom: 7px;
         }
 
         .skill-head span:first-child {
-            font-weight: 600;
-            font-size: 0.91rem;
+            font-weight: 500;
+            font-size: 0.9rem;
+            color: var(--ink);
         }
 
         .skill-head span:last-child {
-            font-size: 0.78rem;
+            font-size: 0.76rem;
             color: var(--muted);
+            font-feature-settings: "tnum";
         }
 
-        /* ---------- COMPÉTENCES EN BADGES ---------- */
-        .skillset h3 {
-            margin: 20px 0 10px;
-            font-size: 0.86rem;
-            font-weight: 700;
-            color: var(--text);
+        .skillset { margin-bottom: 22px; }
+        .skillset:last-child { margin-bottom: 0; }
+
+        .skillset-title {
+            font-family: var(--serif);
+            font-size: 0.96rem;
+            font-weight: 600;
+            color: var(--ink);
+            margin: 0 0 12px;
             display: flex;
             align-items: center;
-            gap: 8px;
+            gap: 10px;
         }
 
-        .skillset h3::before {
+        .skillset-title::before {
             content: "";
-            width: 4px;
-            height: 14px;
-            background: var(--accent-2);
+            width: 3px;
+            height: 15px;
+            background: linear-gradient(180deg, var(--gold), var(--gold-light));
             border-radius: 2px;
         }
-
-        .skillset:first-of-type h3 { margin-top: 0; }
 
         .skillset ul {
             list-style: none;
@@ -403,145 +793,168 @@
             gap: 8px;
         }
 
-        .skillset ul li.skill-item {
-            background: var(--accent-soft);
-            color: var(--accent);
-            padding: 5px 13px;
+        .skill-item {
+            background: var(--gold-soft);
+            color: var(--gold-dark);
+            padding: 6px 14px;
             border-radius: 999px;
-            font-size: 0.81rem;
+            font-size: 0.8rem;
             font-weight: 500;
-            margin: 0;
-            transition: background .2s ease, color .2s ease, transform .2s ease;
-            border: 1px solid transparent;
+            border: 1px solid rgba(184, 147, 90, .22);
+            transition: background .2s ease, color .2s ease, border-color .2s ease, transform .2s ease;
             cursor: default;
+            margin: 0;
         }
 
-        .skillset ul li.skill-item:hover {
-            background: var(--accent-2);
+        .skill-item:hover {
+            background: var(--gold);
             color: #fff;
+            border-color: var(--gold);
             transform: translateY(-1px);
         }
 
-        /* ---------- CERTIFICATIONS ---------- */
-        .cert-item {
-            padding: 2px 0;
+        /* ---------- CITATION ---------- */
+        .quote-card {
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(135deg, #ffffff 0%, #fdfaf2 100%);
+            border: 1px solid var(--border);
         }
 
-        .cert-item .sigle {
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            margin-bottom: 4px;
+        .quote-card::before {
+            content: "\201C";
+            position: absolute;
+            top: -20px;
+            right: 20px;
+            font-family: var(--serif);
+            font-size: 9rem;
+            line-height: 1;
+            color: var(--gold-soft);
+            pointer-events: none;
+            z-index: 0;
         }
 
-        .cert-badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            font-size: 0.78rem;
-            font-weight: 500;
-            color: var(--accent);
-            background: var(--accent-soft);
-            padding: 3px 10px;
-            border-radius: 999px;
-            margin-top: 2px;
+        .quote-content { position: relative; z-index: 1; }
+
+        .quote-desc {
+            font-family: var(--serif);
+            font-size: 1.15rem;
+            font-style: italic;
+            color: var(--ink);
+            line-height: 1.55;
+            margin: 0 0 16px;
         }
 
-        .cert-badge i {
-            font-size: 0.72rem;
-            color: var(--accent-2);
-        }
-
-        /* ---------- QUALITÉS ---------- */
-        .interest {
+        .quote-author {
             display: flex;
             align-items: center;
             gap: 12px;
-            padding: 9px 0;
-            font-size: 0.92rem;
-            border-bottom: 1px dashed var(--border);
+            font-size: 0.86rem;
+            font-weight: 500;
+            color: var(--gold-dark);
         }
 
-        .interest:last-child { border-bottom: none; }
-
-        .interest i {
-            color: var(--accent-2);
-            width: 20px;
-            text-align: center;
-            font-size: 0.92rem;
-            flex-shrink: 0;
-        }
-
-        /* ---------- CITATION ---------- */
-        .quote-desc {
-            font-size: 1.02rem;
-            font-style: italic;
-            color: var(--text);
-            line-height: 1.65;
-            margin: 0 0 12px;
-        }
-
-        .quote-desc sup i {
-            color: var(--accent-2);
-            font-size: 0.85rem;
-        }
-
-        .author {
-            display: block;
-            text-align: right;
-            font-size: 0.84rem;
-            font-weight: 600;
-            color: var(--muted);
-            font-style: normal;
+        .quote-author::before {
+            content: "";
+            width: 28px;
+            height: 1px;
+            background: var(--gold);
         }
 
         /* ---------- FOOTER ---------- */
         #main-footer {
-            max-width: 1200px;
+            max-width: 1240px;
             margin: 0 auto;
-            padding: 24px 24px 40px;
+            padding: 28px 28px 44px;
             text-align: center;
             font-size: 0.82rem;
             color: var(--muted);
             display: flex;
             justify-content: center;
             align-items: center;
-            gap: 22px;
+            gap: 24px;
             flex-wrap: wrap;
         }
 
         #main-footer p { margin: 0; }
 
         #main-footer a {
-            color: var(--accent);
+            color: var(--gold-dark);
             text-decoration: none;
             font-weight: 600;
+            border-bottom: 1px solid transparent;
+            transition: border-color .2s;
         }
 
-        #main-footer a:hover { text-decoration: underline; }
+        #main-footer a:hover {
+            border-bottom-color: var(--gold-dark);
+        }
 
-        #main-footer i { color: var(--accent-2); }
+        #main-footer i { color: var(--gold); }
 
         /* ---------- RESPONSIVE ---------- */
-        @media (max-width: 920px) {
-            .main-wrapper { grid-template-columns: 1fr; gap: 20px; }
-            #main-header { flex-direction: column-reverse; text-align: center; }
-            #main-header h1 { font-size: 1.8rem; }
-            #navbar ul { justify-content: center; }
+        @media (max-width: 980px) {
+            .main-wrapper {
+                grid-template-columns: 1fr;
+                gap: 24px;
+            }
+            .hero {
+                grid-template-columns: 1fr;
+                text-align: center;
+                padding: 44px 32px;
+                gap: 32px;
+            }
+            .hero-kicker {
+                justify-content: center;
+            }
+            .hero-sub {
+                margin-left: auto;
+                margin-right: auto;
+            }
+            .hero-contact {
+                justify-content: center;
+            }
+            .hero-avatar {
+                order: -1;
+                display: flex;
+                justify-content: center;
+            }
+            .hero h1 { font-size: 2.4rem; }
         }
 
         @media (max-width: 560px) {
-            .main-wrapper { padding: 18px 14px 32px; gap: 16px; }
-            .subsection { padding: 22px 20px; }
-            #main-header { padding: 26px 22px; }
-            #main-header .right img { width: 110px; height: 110px; }
-            #main-header h1 { font-size: 1.55rem; }
-            .subtitle { font-size: 0.74rem; }
+            .main-wrapper { padding: 20px 16px 40px; gap: 18px; }
+            .subsection { padding: 24px 22px; }
+            .hero { padding: 36px 24px; border-radius: 20px; }
+            .hero h1 { font-size: 2rem; }
+            .hero-avatar img { width: 130px; height: 130px; }
+            .section-title { font-size: 1.3rem; }
+            .timeline { padding-left: 26px; }
+            .timeline-marker { left: -26px; width: 14px; height: 14px; }
+            .exp-title { font-size: 1.05rem; }
+            .formation-item, .project, .cert-card { padding: 16px; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
         }
 
         @media print {
             body { background: #fff; }
-            .subsection, #main-header { box-shadow: none; border: 1px solid #ddd; }
+            .subsection, .hero {
+                box-shadow: none;
+                border: 1px solid #ddd;
+                transform: none !important;
+            }
+            .hero {
+                background: #fff !important;
+                color: #000 !important;
+            }
+            .hero h1, .hero-sub, .hero-contact a { color: #000 !important; }
             .main-wrapper { max-width: 100%; padding: 0; }
         }
     </style>
@@ -550,49 +963,47 @@
 <body>
     <main class="main-wrapper">
 
-        <!-- HEADER -->
-        <header id="main-header">
-            <div class="left">
-                <h1>AHMED SEFDINE</h1>
+        <!-- HERO -->
+        <header class="hero">
+            <div class="hero-content">
+                <span class="hero-kicker">Data Analyst · BI Analyst</span>
 
-                <nav id="navbar" aria-label="Informations de contact">
-                    <ul>
-                        <li class="item">
-                            <i class="fas fa-at" aria-hidden="true"></i>
-                            <a href="mailto:ahmed.sefdine@uadb.edu.sn">
-                                ahmed.sefdine@uadb.edu.sn
-                            </a>
-                        </li>
+                <h1>Ahmed <span class="accent">Sefdine</span></h1>
 
-                        <li class="item">
-                            <i class="fab fa-linkedin" aria-hidden="true"></i>
-                            <a href="https://linkedin.com/in/sefdineahmed"
-                               target="_blank"
-                               rel="noopener noreferrer"
-                               title="Profil LinkedIn">
-                                linkedin.com/in/sefdineahmed
-                            </a>
-                        </li>
+                <p class="hero-sub">
+                    Analyste de données basé à Dakar, spécialisé en Business
+                    Intelligence et Machine Learning appliqué. Je transforme
+                    des données brutes en décisions claires.
+                </p>
 
-                        <li class="item">
-                            <i class="fab fa-github" aria-hidden="true"></i>
-                            <a href="https://github.com/sefdineahmed"
-                               target="_blank"
-                               rel="noopener noreferrer"
-                               title="Profil GitHub">
-                                github.com/sefdineahmed
-                            </a>
-                        </li>
+                <div class="hero-contact">
+                    <a href="mailto:ahmed.sefdine@uadb.edu.sn">
+                        <i class="fas fa-at"></i>
+                        ahmed.sefdine@uadb.edu.sn
+                    </a>
 
-                        <li class="item">
-                            <i class="fas fa-map-marker-alt" aria-hidden="true"></i>
-                            Dakar, Sénégal
-                        </li>
-                    </ul>
-                </nav>
+                    <a href="https://linkedin.com/in/sefdineahmed"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        <i class="fab fa-linkedin"></i>
+                        LinkedIn
+                    </a>
+
+                    <a href="https://github.com/sefdineahmed"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        <i class="fab fa-github"></i>
+                        GitHub
+                    </a>
+
+                    <span>
+                        <i class="fas fa-map-marker-alt"></i>
+                        Dakar, Sénégal
+                    </span>
+                </div>
             </div>
 
-            <div class="right">
+            <div class="hero-avatar">
                 <img src="images/avatar.jpg" alt="Photo de profil d'Ahmed Sefdine">
             </div>
         </header>
@@ -601,14 +1012,12 @@
         <!-- COLONNE GAUCHE -->
         <section class="left-side">
 
-            <!-- PROFIL -->
+            <!-- 01 PROFIL -->
             <div class="subsection">
-                <h2 class="subtitle">
-                    <i class="fas fa-user fa-sm" aria-hidden="true"></i>
-                    PROFIL
-                </h2>
-
-                <div class="hr"></div>
+                <div class="section-head">
+                    <span class="section-num">01</span>
+                    <h2 class="section-title">Profil</h2>
+                </div>
 
                 <p class="job-desc">
                     Analyste de données basé à Dakar, titulaire d'un Master 2 en
@@ -636,302 +1045,192 @@
             </div>
 
 
-            <!-- EXPERIENCES PROFESSIONNELLES -->
+            <!-- 02 EXPERIENCES -->
             <div class="subsection">
-                <h2 class="subtitle">
-                    <i class="fas fa-briefcase fa-sm" aria-hidden="true"></i>
-                    EXPÉRIENCES PROFESSIONNELLES
-                </h2>
+                <div class="section-head">
+                    <span class="section-num">02</span>
+                    <h2 class="section-title">Expériences</h2>
+                </div>
 
-                <div class="hr"></div>
+                <div class="timeline">
 
-                <!-- DATA BRIDGE -->
-                <h4 class="sigle">Formateur indépendant en Data & Analyse de données</h4>
+                    <!-- DATA BRIDGE -->
+                    <article class="timeline-item">
+                        <span class="timeline-marker"></span>
 
-                <h5 class="job-school">
-                    Data Bridge, <a href="https://databridge.wuaze.com"
-                         target="_blank"
-                         rel="noopener noreferrer">databridge.wuaze.com</a>
-                </h5>
+                        <div class="timeline-meta">
+                            <span class="badge-date">
+                                <i class="fas fa-calendar-alt"></i>
+                                Depuis juillet 2026
+                            </span>
+                            <span class="badge-loc">
+                                <i class="fas fa-map-marker-alt"></i>
+                                À distance
+                            </span>
+                        </div>
 
-                <h6 class="time-location">
-                    <span>
-                        <i class="fas fa-calendar-alt" aria-hidden="true"></i>
-                        Depuis juillet 2026
-                    </span>
+                        <h3 class="exp-title">Formateur indépendant en Data & Analyse de données</h3>
+                        <p class="exp-org">
+                            Data Bridge ·
+                            <a href="https://databridge.wuaze.com"
+                               target="_blank"
+                               rel="noopener noreferrer">databridge.wuaze.com</a>
+                        </p>
 
-                    <span class="city">
-                        <i class="fas fa-map-marker-alt" aria-hidden="true"></i>
-                        À distance
-                    </span>
-                </h6>
+                        <ul class="exp-list">
+                            <li>J'anime des formations pratiques sur la collecte, le traitement et la visualisation des données.</li>
+                            <li>Je forme aux outils d'enquête : KoboToolbox, CSPro, Google Forms et Microsoft Forms.</li>
+                            <li>Je couvre aussi le traitement des données avec Excel, Python, SQL et Talend Open Studio.</li>
+                            <li>Côté statistiques, je propose des sessions sur R, IBM SPSS, Power BI et Apache Superset.</li>
+                            <li>J'introduis au Machine Learning avec Python et aux méthodes de suivi-évaluation de projets.</li>
+                            <li>Je prépare les supports, les exercices et les cas pratiques, et j'accompagne les apprenants sur leurs projets d'application.</li>
+                        </ul>
+                    </article>
 
-                <ul>
-                    <li>
-                        <span class="achievement">
-                            J'anime des formations pratiques sur la collecte,
-                            le traitement et la visualisation des données.
-                        </span>
-                    </li>
+                    <!-- ANSD -->
+                    <article class="timeline-item">
+                        <span class="timeline-marker"></span>
 
-                    <li>
-                        <span class="achievement">
-                            Je forme aux outils d'enquête : KoboToolbox, CSPro,
-                            Google Forms et Microsoft Forms.
-                        </span>
-                    </li>
+                        <div class="timeline-meta">
+                            <span class="badge-date">
+                                <i class="fas fa-calendar-alt"></i>
+                                Oct. 2025 — Déc. 2025
+                            </span>
+                            <span class="badge-loc">
+                                <i class="fas fa-map-marker-alt"></i>
+                                Diourbel, Sénégal
+                            </span>
+                        </div>
 
-                    <li>
-                        <span class="achievement">
-                            Je couvre aussi le traitement des données avec Excel,
-                            Python, SQL et Talend Open Studio.
-                        </span>
-                    </li>
+                        <h3 class="exp-title">Analyste de Données Junior</h3>
+                        <p class="exp-org">
+                            Agence Nationale de la Statistique et de la Démographie (ANSD)
+                        </p>
 
-                    <li>
-                        <span class="achievement">
-                            Côté statistiques, je propose des sessions sur R,
-                            IBM SPSS, Power BI et Apache Superset.
-                        </span>
-                    </li>
+                        <ul class="exp-list">
+                            <li>J'ai coordonné la collecte de données socio-économiques auprès de 20 services publics, puis consolidé la base régionale.</li>
+                            <li>J'ai participé au nettoyage et à la validation des données, ce qui a réduit d'environ 30 % les erreurs de saisie.</li>
+                            <li>J'ai contribué à la rédaction du Rapport sur la Situation Économique et Sociale (RSES) 2024 pour la région de Diourbel.</li>
+                        </ul>
+                    </article>
 
-                    <li>
-                        <span class="achievement">
-                            J'introduis au Machine Learning avec Python et aux
-                            méthodes de suivi-évaluation de projets.
-                        </span>
-                    </li>
+                    <!-- INSEED -->
+                    <article class="timeline-item">
+                        <span class="timeline-marker"></span>
 
-                    <li>
-                        <span class="achievement">
-                            Je prépare les supports, les exercices et les cas
-                            pratiques, et j'accompagne les apprenants sur leurs
-                            projets d'application.
-                        </span>
-                    </li>
-                </ul>
+                        <div class="timeline-meta">
+                            <span class="badge-date">
+                                <i class="fas fa-calendar-alt"></i>
+                                Mai 2021 — Déc. 2021
+                            </span>
+                            <span class="badge-loc">
+                                <i class="fas fa-map-marker-alt"></i>
+                                Moroni, Comores
+                            </span>
+                        </div>
 
-                <div class="dashed-hr"></div>
+                        <h3 class="exp-title">Assistant Statistique</h3>
+                        <p class="exp-org">
+                            Institut National de la Statistique (INSEED)
+                        </p>
 
-                <!-- ANSD -->
-                <h4 class="sigle">Analyste de Données Junior</h4>
+                        <ul class="exp-list">
+                            <li>Je calculais et analysais les indices des prix à la consommation pour les rapports de l'Institut.</li>
+                            <li>Je présentais les résultats et les tendances économiques à la direction et au comité de pilotage.</li>
+                            <li>J'ai aussi travaillé sur les méthodologies de collecte terrain, pour accélérer la remontée des informations.</li>
+                        </ul>
+                    </article>
 
-                <h5 class="job-school">
-                    Agence Nationale de la Statistique et de la Démographie (ANSD)
-                </h5>
+                    <!-- ANACM -->
+                    <article class="timeline-item">
+                        <span class="timeline-marker"></span>
 
-                <h6 class="time-location">
-                    <span>
-                        <i class="fas fa-calendar-alt" aria-hidden="true"></i>
-                        Oct. 2025 à déc. 2025
-                    </span>
+                        <div class="timeline-meta">
+                            <span class="badge-date">
+                                <i class="fas fa-calendar-alt"></i>
+                                Juil. 2019 — Sept. 2019
+                            </span>
+                            <span class="badge-loc">
+                                <i class="fas fa-map-marker-alt"></i>
+                                Moroni, Comores
+                            </span>
+                        </div>
 
-                    <span class="city">
-                        <i class="fas fa-map-marker-alt" aria-hidden="true"></i>
-                        Diourbel, Sénégal
-                    </span>
-                </h6>
+                        <h3 class="exp-title">Analyste de Données Aériennes</h3>
+                        <p class="exp-org">
+                            Agence Nationale de l'Aviation Civile et de la Météorologie (ANACM)
+                        </p>
 
-                <ul>
-                    <li>
-                        <span class="achievement">
-                            J'ai coordonné la collecte de données socio-économiques
-                            auprès de 20 services publics, puis consolidé la base
-                            régionale.
-                        </span>
-                    </li>
+                        <ul class="exp-list">
+                            <li>J'ai mené une étude descriptive du trafic aérien national sur la période 2005-2017.</li>
+                            <li>J'ai analysé les tendances et rédigé un rapport de synthèse destiné à la direction.</li>
+                        </ul>
+                    </article>
 
-                    <li>
-                        <span class="achievement">
-                            J'ai participé au nettoyage et à la validation des
-                            données, ce qui a réduit d'environ 30 % les erreurs
-                            de saisie.
-                        </span>
-                    </li>
-
-                    <li>
-                        <span class="achievement">
-                            J'ai contribué à la rédaction du Rapport sur la
-                            Situation Économique et Sociale (RSES) 2024 pour la
-                            région de Diourbel.
-                        </span>
-                    </li>
-                </ul>
-
-                <div class="dashed-hr"></div>
-
-                <!-- INSEED -->
-                <h4 class="sigle">Assistant Statistique</h4>
-
-                <h5 class="job-school">
-                    Institut National de la Statistique (INSEED)
-                </h5>
-
-                <h6 class="time-location">
-                    <span>
-                        <i class="fas fa-calendar-alt" aria-hidden="true"></i>
-                        Mai 2021 à déc. 2021
-                    </span>
-
-                    <span class="city">
-                        <i class="fas fa-map-marker-alt" aria-hidden="true"></i>
-                        Moroni, Comores
-                    </span>
-                </h6>
-
-                <ul>
-                    <li>
-                        <span class="achievement">
-                            Je calculais et analysais les indices des prix à la
-                            consommation pour les rapports de l'Institut.
-                        </span>
-                    </li>
-
-                    <li>
-                        <span class="achievement">
-                            Je présentais les résultats et les tendances
-                            économiques à la direction et au comité de pilotage.
-                        </span>
-                    </li>
-
-                    <li>
-                        <span class="achievement">
-                            J'ai aussi travaillé sur les méthodologies de collecte
-                            terrain, pour accélérer la remontée des informations.
-                        </span>
-                    </li>
-                </ul>
-
-                <div class="dashed-hr"></div>
-
-                <!-- ANACM -->
-                <h4 class="sigle">Analyste de Données Aériennes</h4>
-
-                <h5 class="job-school">
-                    Agence Nationale de l'Aviation Civile et de la Météorologie (ANACM)
-                </h5>
-
-                <h6 class="time-location">
-                    <span>
-                        <i class="fas fa-calendar-alt" aria-hidden="true"></i>
-                        Juil. 2019 à sept. 2019
-                    </span>
-
-                    <span class="city">
-                        <i class="fas fa-map-marker-alt" aria-hidden="true"></i>
-                        Moroni, Comores
-                    </span>
-                </h6>
-
-                <ul>
-                    <li>
-                        <span class="achievement">
-                            J'ai mené une étude descriptive du trafic aérien
-                            national sur la période 2005-2017.
-                        </span>
-                    </li>
-
-                    <li>
-                        <span class="achievement">
-                            J'ai analysé les tendances et rédigé un rapport de
-                            synthèse destiné à la direction.
-                        </span>
-                    </li>
-                </ul>
+                </div>
             </div>
 
 
-            <!-- FORMATION -->
+            <!-- 03 FORMATION -->
             <div class="subsection">
-                <h2 class="subtitle">
-                    <i class="fas fa-book fa-sm" aria-hidden="true"></i>
-                    FORMATION
-                </h2>
+                <div class="section-head">
+                    <span class="section-num">03</span>
+                    <h2 class="section-title">Formation</h2>
+                </div>
 
-                <div class="hr"></div>
+                <div class="formation-item">
+                    <div class="formation-icon">
+                        <i class="fas fa-user-graduate"></i>
+                    </div>
+                    <div class="formation-body">
+                        <h3 class="formation-title">Master 2 en Statistique et Informatique Décisionnelle</h3>
+                        <p class="formation-org">Université Alioune Diop de Bambey (UADB)</p>
+                        <div class="formation-meta">
+                            <span><i class="fas fa-calendar-alt"></i> 2022 — 2025</span>
+                            <span><i class="fas fa-map-marker-alt"></i> Bambey, Sénégal</span>
+                        </div>
+                        <p class="formation-note">
+                            Mémoire : analyse de survie du cancer de l'estomac au Sénégal.
+                        </p>
+                    </div>
+                </div>
 
-                <h4 class="sigle">
-                    <i class="fas fa-user-graduate fa-sm" aria-hidden="true"></i>
-                    Master 2 en Statistique et Informatique Décisionnelle
-                </h4>
+                <div class="formation-item">
+                    <div class="formation-icon">
+                        <i class="fas fa-user-graduate"></i>
+                    </div>
+                    <div class="formation-body">
+                        <h3 class="formation-title">Licence Professionnelle en Mathématiques, Statistique et Informatique Décisionnelle</h3>
+                        <p class="formation-org">Université des Comores</p>
+                        <div class="formation-meta">
+                            <span><i class="fas fa-calendar-alt"></i> 2019 — 2020</span>
+                            <span><i class="fas fa-map-marker-alt"></i> Moroni, Comores</span>
+                        </div>
+                    </div>
+                </div>
 
-                <h5 class="job-school">
-                    Université Alioune Diop de Bambey (UADB)
-                </h5>
-
-                <h6 class="time-location">
-                    <span>
-                        <i class="fas fa-calendar-alt" aria-hidden="true"></i>
-                        2022 à 2025
-                    </span>
-
-                    <span class="city">
-                        <i class="fas fa-map-marker-alt" aria-hidden="true"></i>
-                        Bambey, Sénégal
-                    </span>
-                </h6>
-
-                <ul>
-                    <li>
-                        <span class="achievement">
-                            Mon mémoire portait sur l'analyse de survie du
-                            cancer de l'estomac au Sénégal.
-                        </span>
-                    </li>
-                </ul>
-
-                <div class="dashed-hr"></div>
-
-                <h4 class="sigle">
-                    <i class="fas fa-user-graduate fa-sm" aria-hidden="true"></i>
-                    Licence Professionnelle en Mathématiques, Statistique et Informatique Décisionnelle
-                </h4>
-
-                <h5 class="job-school">Université des Comores</h5>
-
-                <h6 class="time-location">
-                    <span>
-                        <i class="fas fa-calendar-alt" aria-hidden="true"></i>
-                        2019 à 2020
-                    </span>
-
-                    <span class="city">
-                        <i class="fas fa-map-marker-alt" aria-hidden="true"></i>
-                        Moroni, Comores
-                    </span>
-                </h6>
-
-                <div class="dashed-hr"></div>
-
-                <h4 class="sigle">
-                    <i class="fas fa-user-graduate fa-sm" aria-hidden="true"></i>
-                    DUT en Statistique
-                </h4>
-
-                <h5 class="job-school">Université des Comores</h5>
-
-                <h6 class="time-location">
-                    <span>
-                        <i class="fas fa-calendar-alt" aria-hidden="true"></i>
-                        2017 à 2019
-                    </span>
-
-                    <span class="city">
-                        <i class="fas fa-map-marker-alt" aria-hidden="true"></i>
-                        Moroni, Comores
-                    </span>
-                </h6>
+                <div class="formation-item">
+                    <div class="formation-icon">
+                        <i class="fas fa-user-graduate"></i>
+                    </div>
+                    <div class="formation-body">
+                        <h3 class="formation-title">DUT en Statistique</h3>
+                        <p class="formation-org">Université des Comores</p>
+                        <div class="formation-meta">
+                            <span><i class="fas fa-calendar-alt"></i> 2017 — 2019</span>
+                            <span><i class="fas fa-map-marker-alt"></i> Moroni, Comores</span>
+                        </div>
+                    </div>
+                </div>
             </div>
 
 
-            <!-- LANGUES -->
+            <!-- 04 LANGUES -->
             <div class="subsection">
-                <h2 class="subtitle">
-                    <i class="fas fa-language fa-sm" aria-hidden="true"></i>
-                    LANGUES
-                </h2>
-
-                <div class="hr"></div>
+                <div class="section-head">
+                    <span class="section-num">04</span>
+                    <h2 class="section-title">Langues</h2>
+                </div>
 
                 <div class="lang-row">
                     <div class="lang-head">
@@ -951,37 +1250,31 @@
             </div>
 
 
-            <!-- QUALITES -->
+            <!-- 05 QUALITÉS -->
             <div class="subsection">
-                <h2 class="subtitle">
-                    <i class="fas fa-rocket fa-sm" aria-hidden="true"></i>
-                    QUALITÉS & CENTRES D'INTÉRÊT
-                </h2>
-
-                <div class="hr"></div>
+                <div class="section-head">
+                    <span class="section-num">05</span>
+                    <h2 class="section-title">Qualités & centres d'intérêt</h2>
+                </div>
 
                 <div class="interest">
-                    <i class="fas fa-lightbulb" aria-hidden="true"></i>
+                    <i class="fas fa-lightbulb"></i>
                     <span>Curiosité intellectuelle</span>
                 </div>
-
                 <div class="interest">
-                    <i class="fas fa-chart-line" aria-hidden="true"></i>
+                    <i class="fas fa-chart-line"></i>
                     <span>Esprit d'analyse et de synthèse</span>
                 </div>
-
                 <div class="interest">
-                    <i class="fas fa-comments" aria-hidden="true"></i>
+                    <i class="fas fa-comments"></i>
                     <span>Communication et vulgarisation des résultats</span>
                 </div>
-
                 <div class="interest">
-                    <i class="fas fa-book-reader" aria-hidden="true"></i>
+                    <i class="fas fa-book-reader"></i>
                     <span>Veille sur la Data Science et l'IA</span>
                 </div>
-
                 <div class="interest">
-                    <i class="fas fa-running" aria-hidden="true"></i>
+                    <i class="fas fa-running"></i>
                     <span>Sport et endurance</span>
                 </div>
             </div>
@@ -992,310 +1285,240 @@
         <!-- COLONNE DROITE -->
         <section class="right-side">
 
-            <!-- PROJET DE RECHERCHE -->
+            <!-- 06 PROJET DE RECHERCHE -->
             <div class="subsection">
-                <h2 class="subtitle">
-                    <i class="fas fa-project-diagram fa-sm" aria-hidden="true"></i>
-                    PROJET DE RECHERCHE
-                </h2>
+                <div class="section-head">
+                    <span class="section-num">06</span>
+                    <h2 class="section-title">Projet de recherche</h2>
+                </div>
 
-                <div class="hr"></div>
+                <div class="project">
+                    <h3 class="project-title">Analyse de survie du cancer de l'estomac au Sénégal</h3>
 
-                <h4 class="sigle">
-                    Analyse de survie du cancer de l'estomac au Sénégal
-                </h4>
+                    <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px;">
+                        <span class="badge-date">
+                            <i class="fas fa-calendar-alt"></i>
+                            Déc. 2024 — Avr. 2025
+                        </span>
+                        <span class="badge-loc">
+                            <i class="fas fa-map-marker-alt"></i>
+                            UADB, Sénégal
+                        </span>
+                    </div>
 
-                <h6 class="time-location">
-                    <span>
-                        <i class="fas fa-calendar-alt" aria-hidden="true"></i>
-                        Déc. 2024 à avr. 2025
-                    </span>
-
-                    <span class="city">
-                        <i class="fas fa-map-marker-alt" aria-hidden="true"></i>
-                        UADB, Sénégal
-                    </span>
-                </h6>
-
-                <span class="item">
-                    <i class="fab fa-github" aria-hidden="true"></i>
-                    <a href="https://github.com/sefdineahmed/shahidi"
+                    <a class="project-link"
+                       href="https://github.com/sefdineahmed/shahidi"
                        target="_blank"
                        rel="noopener noreferrer"
                        title="Dépôt GitHub du projet">
+                        <i class="fab fa-github"></i>
                         Voir le projet sur GitHub
                     </a>
-                </span>
 
-                <p class="description">
-                    Ce mémoire de Master 2 repose sur une analyse rétrospective
-                    de 337 patients suivis sur 13 ans.
-                </p>
+                    <p class="project-desc">
+                        Ce mémoire de Master 2 repose sur une analyse rétrospective
+                        de 337 patients suivis sur 13 ans.
+                    </p>
 
-                <ul>
-                    <li class="achievement">
-                        J'ai appliqué les méthodes de Kaplan-Meier et le modèle
-                        de Cox pour étudier la survie et identifier les facteurs
-                        pronostiques.
-                    </li>
-
-                    <li class="achievement">
-                        J'ai comparé deux approches de Machine Learning : Random
-                        Survival Forest et Gradient Boosting.
-                    </li>
-
-                    <li class="achievement">
-                        L'objectif était d'évaluer leur capacité prédictive et
-                        d'interpréter les résultats dans le contexte des données
-                        sénégalaises.
-                    </li>
-                </ul>
-            </div>
-
-
-            <!-- PROJETS DATA -->
-            <div class="subsection">
-                <h2 class="subtitle">
-                    <i class="fas fa-database fa-sm" aria-hidden="true"></i>
-                    PROJETS DATA & BUSINESS INTELLIGENCE
-                </h2>
-
-                <div class="hr"></div>
-
-                <!-- SUPERSTORE -->
-                <h4 class="sigle">Superstore Business Intelligence Dashboard</h4>
-
-                <span class="item">
-                    <i class="fab fa-github" aria-hidden="true"></i>
-                    <a href="https://github.com/sefdineahmed/superstore-bi"
-                       target="_blank"
-                       rel="noopener noreferrer"
-                       title="Dépôt GitHub Superstore BI">
-                        Voir le projet sur GitHub
-                    </a>
-                </span>
-
-                <p class="description">
-                    Un projet de Business Intelligence autour de la performance
-                    commerciale : ventes, rentabilité, segments de clients.
-                </p>
-
-                <ul>
-                    <li class="achievement">
-                        J'ai conçu la modélisation des données, défini les KPI
-                        et réalisé les tableaux de bord interactifs.
-                    </li>
-                </ul>
-
-                <div class="dashed-hr"></div>
-
-                <!-- NYC TAXI -->
-                <h4 class="sigle">NYC Taxi Data Analytics</h4>
-
-                <span class="item">
-                    <i class="fab fa-github" aria-hidden="true"></i>
-                    <a href="https://github.com/sefdineahmed/nyc-taxi"
-                       target="_blank"
-                       rel="noopener noreferrer"
-                       title="Dépôt GitHub NYC Taxi">
-                        Voir le projet sur GitHub
-                    </a>
-                </span>
-
-                <p class="description">
-                    Analyse des trajets de taxis jaunes à New York pour comprendre
-                    la mobilité et la demande selon les périodes.
-                </p>
-
-                <ul>
-                    <li class="achievement">
-                        Extraction, préparation et analyse avec SQL, PostgreSQL
-                        et Python, puis visualisations pour l'aide à la décision.
-                    </li>
-                </ul>
-
-                <div class="dashed-hr"></div>
-
-                <!-- CUSTOMER CHURN -->
-                <h4 class="sigle">Customer Churn Analytics</h4>
-
-                <span class="item">
-                    <i class="fab fa-github" aria-hidden="true"></i>
-                    <a href="https://github.com/sefdineahmed/customer-churn"
-                       target="_blank"
-                       rel="noopener noreferrer"
-                       title="Dépôt GitHub Customer Churn">
-                        Voir le projet sur GitHub
-                    </a>
-                </span>
-
-                <p class="description">
-                    Étude du désabonnement dans les télécoms : qui part, pourquoi,
-                    et comment fidéliser.
-                </p>
-
-                <ul>
-                    <li class="achievement">
-                        Segmentation de la clientèle et exploration de quelques
-                        modèles de Machine Learning.
-                    </li>
-                </ul>
-
-                <div class="dashed-hr"></div>
-
-                <!-- ECOMMERCE -->
-                <h4 class="sigle">E-commerce Sales Analytics</h4>
-
-                <span class="item">
-                    <i class="fab fa-github" aria-hidden="true"></i>
-                    <a href="https://github.com/sefdineahmed/ecommerce-sales"
-                       target="_blank"
-                       rel="noopener noreferrer"
-                       title="Dépôt GitHub E-commerce Sales">
-                        Voir le projet sur GitHub
-                    </a>
-                </span>
-
-                <p class="description">
-                    Analyse des ventes d'une boutique en ligne pour repérer les
-                    tendances, les produits qui marchent et les comportements
-                    d'achat.
-                </p>
-
-                <ul>
-                    <li class="achievement">
-                        Transformation des données transactionnelles en
-                        indicateurs clés et en recommandations concrètes.
-                    </li>
-                </ul>
-
-                <div class="dashed-hr"></div>
-
-                <!-- HOTEL BOOKING -->
-                <h4 class="sigle">Hotel Booking Analytics</h4>
-
-                <span class="item">
-                    <i class="fab fa-github" aria-hidden="true"></i>
-                    <a href="https://github.com/sefdineahmed/hotel-booking"
-                       target="_blank"
-                       rel="noopener noreferrer"
-                       title="Dépôt GitHub Hotel Booking">
-                        Voir le projet sur GitHub
-                    </a>
-                </span>
-
-                <p class="description">
-                    Analyse des réservations de deux hôtels (Resort et City),
-                    avec un focus sur les annulations et la gestion des capacités.
-                </p>
-
-                <ul>
-                    <li class="achievement">
-                        Identification des facteurs associés aux annulations et
-                        pistes d'amélioration pour la gestion des capacités.
-                    </li>
-                </ul>
-            </div>
-
-
-            <!-- CERTIFICATIONS -->
-            <div class="subsection">
-                <h2 class="subtitle">
-                    <i class="fas fa-certificate fa-sm" aria-hidden="true"></i>
-                    CERTIFICATIONS
-                </h2>
-
-                <div class="hr"></div>
-
-                <div class="cert-item">
-                    <h4 class="sigle">
-                        <i class="fas fa-certificate fa-sm" aria-hidden="true"></i>
-                        Certificat en Data Engineering
-                    </h4>
-
-                    <h5 class="job-school">FORCE N Sénégal</h5>
-
-                    <span class="cert-badge">
-                        <i class="fas fa-check-circle" aria-hidden="true"></i>
-                        Certification professionnelle
-                    </span>
-                </div>
-
-                <div class="dashed-hr"></div>
-
-                <div class="cert-item">
-                    <h4 class="sigle">
-                        <i class="fas fa-certificate fa-sm" aria-hidden="true"></i>
-                        Certificat en Low Code / No Code
-                    </h4>
-
-                    <h5 class="job-school">FORCE N Sénégal</h5>
-
-                    <span class="cert-badge">
-                        <i class="fas fa-check-circle" aria-hidden="true"></i>
-                        Certification professionnelle
-                    </span>
+                    <ul class="project-list">
+                        <li>Application des méthodes de Kaplan-Meier et du modèle de Cox pour étudier la survie et identifier les facteurs pronostiques.</li>
+                        <li>Comparaison de deux approches de Machine Learning : Random Survival Forest et Gradient Boosting.</li>
+                        <li>Évaluation de leur capacité prédictive et interprétation dans le contexte des données sénégalaises.</li>
+                    </ul>
                 </div>
             </div>
 
 
-            <!-- COMPETENCES -->
+            <!-- 07 PROJETS DATA & BI -->
             <div class="subsection">
-                <h2 class="subtitle">
-                    <i class="fas fa-cogs fa-sm" aria-hidden="true"></i>
-                    COMPÉTENCES TECHNIQUES
-                </h2>
-
-                <div class="hr"></div>
-
-                <h3 style="margin: 0 0 16px; font-size: 0.9rem; font-weight: 700; color: var(--text);">
-                    Langages & Analyse de données
-                </h3>
-
-                <div class="skill-bar">
-                    <div class="skill-head">
-                        <span>Python</span>
-                        <span>70 %</span>
-                    </div>
-                    <progress max="100" value="70">70 %</progress>
+                <div class="section-head">
+                    <span class="section-num">07</span>
+                    <h2 class="section-title">Projets Data & BI</h2>
                 </div>
 
-                <div class="skill-bar">
-                    <div class="skill-head">
-                        <span>SQL (PostgreSQL, MySQL)</span>
-                        <span>60 %</span>
-                    </div>
-                    <progress max="100" value="60">60 %</progress>
+                <div class="project">
+                    <h3 class="project-title">Superstore Business Intelligence Dashboard</h3>
+                    <a class="project-link"
+                       href="https://github.com/sefdineahmed/superstore-bi"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        <i class="fab fa-github"></i>
+                        Voir le projet
+                    </a>
+                    <p class="project-desc">
+                        Un projet de Business Intelligence autour de la performance
+                        commerciale : ventes, rentabilité, segments de clients.
+                    </p>
+                    <ul class="project-list">
+                        <li>Conception de la modélisation des données, définition des KPI et réalisation des tableaux de bord interactifs.</li>
+                    </ul>
                 </div>
 
-                <div class="skill-bar">
-                    <div class="skill-head">
-                        <span>Power BI (DAX, dashboards)</span>
-                        <span>80 %</span>
-                    </div>
-                    <progress max="100" value="80">80 %</progress>
+                <div class="project">
+                    <h3 class="project-title">NYC Taxi Data Analytics</h3>
+                    <a class="project-link"
+                       href="https://github.com/sefdineahmed/nyc-taxi"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        <i class="fab fa-github"></i>
+                        Voir le projet
+                    </a>
+                    <p class="project-desc">
+                        Analyse des trajets de taxis jaunes à New York pour comprendre
+                        la mobilité et la demande selon les périodes.
+                    </p>
+                    <ul class="project-list">
+                        <li>Extraction, préparation et analyse avec SQL, PostgreSQL et Python, puis visualisations pour l'aide à la décision.</li>
+                    </ul>
                 </div>
 
-                <div class="skill-bar">
-                    <div class="skill-head">
-                        <span>Machine Learning</span>
-                        <span>75 %</span>
-                    </div>
-                    <progress max="100" value="75">75 %</progress>
+                <div class="project">
+                    <h3 class="project-title">Customer Churn Analytics</h3>
+                    <a class="project-link"
+                       href="https://github.com/sefdineahmed/customer-churn"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        <i class="fab fa-github"></i>
+                        Voir le projet
+                    </a>
+                    <p class="project-desc">
+                        Étude du désabonnement dans les télécoms : qui part, pourquoi,
+                        et comment fidéliser.
+                    </p>
+                    <ul class="project-list">
+                        <li>Segmentation de la clientèle et exploration de quelques modèles de Machine Learning.</li>
+                    </ul>
                 </div>
 
-                <div class="skill-bar">
-                    <div class="skill-head">
-                        <span>LaTeX</span>
-                        <span>70 %</span>
-                    </div>
-                    <progress max="100" value="70">70 %</progress>
+                <div class="project">
+                    <h3 class="project-title">E-commerce Sales Analytics</h3>
+                    <a class="project-link"
+                       href="https://github.com/sefdineahmed/ecommerce-sales"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        <i class="fab fa-github"></i>
+                        Voir le projet
+                    </a>
+                    <p class="project-desc">
+                        Analyse des ventes d'une boutique en ligne pour repérer les
+                        tendances, les produits qui marchent et les comportements
+                        d'achat.
+                    </p>
+                    <ul class="project-list">
+                        <li>Transformation des données transactionnelles en indicateurs clés et en recommandations concrètes.</li>
+                    </ul>
                 </div>
 
-                <div class="dashed-hr"></div>
+                <div class="project">
+                    <h3 class="project-title">Hotel Booking Analytics</h3>
+                    <a class="project-link"
+                       href="https://github.com/sefdineahmed/hotel-booking"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        <i class="fab fa-github"></i>
+                        Voir le projet
+                    </a>
+                    <p class="project-desc">
+                        Analyse des réservations de deux hôtels (Resort et City),
+                        avec un focus sur les annulations et la gestion des capacités.
+                    </p>
+                    <ul class="project-list">
+                        <li>Identification des facteurs associés aux annulations et pistes d'amélioration pour la gestion des capacités.</li>
+                    </ul>
+                </div>
+            </div>
+
+
+            <!-- 08 CERTIFICATIONS -->
+            <div class="subsection">
+                <div class="section-head">
+                    <span class="section-num">08</span>
+                    <h2 class="section-title">Certifications</h2>
+                </div>
+
+                <div class="cert-card">
+                    <div class="cert-icon">
+                        <i class="fas fa-database"></i>
+                    </div>
+                    <div class="cert-body">
+                        <h3 class="cert-title">Certificat en Data Engineering</h3>
+                        <p class="cert-org">FORCE N Sénégal</p>
+                        <span class="cert-tag">
+                            <i class="fas fa-check-circle"></i>
+                            Certification professionnelle
+                        </span>
+                    </div>
+                </div>
+
+                <div class="cert-card">
+                    <div class="cert-icon">
+                        <i class="fas fa-cubes"></i>
+                    </div>
+                    <div class="cert-body">
+                        <h3 class="cert-title">Certificat en Low Code / No Code</h3>
+                        <p class="cert-org">FORCE N Sénégal</p>
+                        <span class="cert-tag">
+                            <i class="fas fa-check-circle"></i>
+                            Certification professionnelle
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+
+            <!-- 09 COMPÉTENCES -->
+            <div class="subsection">
+                <div class="section-head">
+                    <span class="section-num">09</span>
+                    <h2 class="section-title">Compétences techniques</h2>
+                </div>
+
+                <div class="skills-block">
+                    <h3 class="skills-block-title">Langages & Analyse de données</h3>
+
+                    <div class="skill-bar">
+                        <div class="skill-head">
+                            <span>Python</span>
+                            <span>70 %</span>
+                        </div>
+                        <progress max="100" value="70">70 %</progress>
+                    </div>
+
+                    <div class="skill-bar">
+                        <div class="skill-head">
+                            <span>SQL (PostgreSQL, MySQL)</span>
+                            <span>60 %</span>
+                        </div>
+                        <progress max="100" value="60">60 %</progress>
+                    </div>
+
+                    <div class="skill-bar">
+                        <div class="skill-head">
+                            <span>Power BI (DAX, dashboards)</span>
+                            <span>80 %</span>
+                        </div>
+                        <progress max="100" value="80">80 %</progress>
+                    </div>
+
+                    <div class="skill-bar">
+                        <div class="skill-head">
+                            <span>Machine Learning</span>
+                            <span>75 %</span>
+                        </div>
+                        <progress max="100" value="75">75 %</progress>
+                    </div>
+
+                    <div class="skill-bar">
+                        <div class="skill-head">
+                            <span>LaTeX</span>
+                            <span>70 %</span>
+                        </div>
+                        <progress max="100" value="70">70 %</progress>
+                    </div>
+                </div>
 
                 <div class="skillset">
-                    <h3>Statistiques & Modélisation</h3>
+                    <h3 class="skillset-title">Statistiques & Modélisation</h3>
                     <ul>
                         <li class="skill-item">Régression de Cox</li>
                         <li class="skill-item">Régression logistique</li>
@@ -1306,7 +1529,7 @@
                 </div>
 
                 <div class="skillset">
-                    <h3>Visualisation & Business Intelligence</h3>
+                    <h3 class="skillset-title">Visualisation & Business Intelligence</h3>
                     <ul>
                         <li class="skill-item">Power BI</li>
                         <li class="skill-item">DAX et Power Query</li>
@@ -1317,7 +1540,7 @@
                 </div>
 
                 <div class="skillset">
-                    <h3>ETL & Collecte de données</h3>
+                    <h3 class="skillset-title">ETL & Collecte de données</h3>
                     <ul>
                         <li class="skill-item">Talend Open Studio</li>
                         <li class="skill-item">KoboToolbox</li>
@@ -1326,7 +1549,7 @@
                 </div>
 
                 <div class="skillset">
-                    <h3>Bureautique</h3>
+                    <h3 class="skillset-title">Bureautique</h3>
                     <ul>
                         <li class="skill-item">Excel avancé</li>
                         <li class="skill-item">Microsoft Access</li>
@@ -1335,7 +1558,7 @@
                 </div>
 
                 <div class="skillset">
-                    <h3>Versionnement & Collaboration</h3>
+                    <h3 class="skillset-title">Versionnement & Collaboration</h3>
                     <ul>
                         <li class="skill-item">Git</li>
                         <li class="skill-item">GitHub</li>
@@ -1344,22 +1567,19 @@
             </div>
 
 
-            <!-- CITATION -->
-            <div class="subsection">
-                <h2 class="subtitle">
-                    <i class="fas fa-gem fa-sm" aria-hidden="true"></i>
-                    CITATION
-                </h2>
+            <!-- 10 CITATION -->
+            <div class="subsection quote-card">
+                <div class="section-head">
+                    <span class="section-num">10</span>
+                    <h2 class="section-title">Citation</h2>
+                </div>
 
-                <div class="hr"></div>
-
-                <p class="quote-desc">
-                    <sup><i class="fas fa-quote-left fa-xs"></i></sup>
-                    Sans données, vous n'êtes qu'une personne de plus avec une opinion.
-                    <sup><i class="fas fa-quote-right fa-xs"></i></sup>
-                </p>
-
-                <span class="author">W. Edwards Deming</span>
+                <div class="quote-content">
+                    <p class="quote-desc">
+                        Sans données, vous n'êtes qu'une personne de plus avec une opinion.
+                    </p>
+                    <span class="quote-author">W. Edwards Deming</span>
+                </div>
             </div>
 
         </section>
@@ -1373,14 +1593,13 @@
             Conçu par
             <a href="https://github.com/sefdineahmed"
                target="_blank"
-               rel="noopener noreferrer"
-               title="Compte GitHub">
-                AHMED SEFDINE
+               rel="noopener noreferrer">
+                Ahmed Sefdine
             </a>
         </p>
 
         <p>
-            <i class="fab fa-creative-commons" aria-hidden="true"></i>
+            <i class="fab fa-creative-commons"></i>
             Licence à préciser
         </p>
     </footer>
