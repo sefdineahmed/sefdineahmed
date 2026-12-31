@@ -4,41 +4,39 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <meta name="description" content="Portfolio et CV d'Ahmed Sefdine, Data Analyst et Business Intelligence Analyst. Statistiques, Python, SQL, Power BI et Machine Learning.">
-    <meta name="keywords" content="Ahmed Sefdine, Data Analyst, Business Intelligence, Data Analytics, Python, SQL, Power BI, Machine Learning, Statistiques, Sénégal">
+    <meta name="description" content="Portfolio et CV d'Ahmed Sefdine, Data Analyst et Business Intelligence Analyst.">
+    <meta name="keywords" content="Ahmed Sefdine, Data Analyst, Business Intelligence, Python, SQL, Power BI, Machine Learning, Statistiques, Sénégal">
     <meta name="author" content="Ahmed Sefdine">
     <meta name="robots" content="index, follow">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.11.2/css/all.css">
 
     <title>Ahmed Sefdine — Data Analyst & Business Intelligence</title>
 
     <style>
         /* ============================================
-           VARIABLES
+           VARIABLES — PREMIUM WHITE
         ============================================ */
         :root {
-            --bg: #17161a;
-            --bg-soft: #1d1c21;
-            --card: #232228;
-            --card-hover: #2a2930;
-            --border: #33323a;
-            --border-soft: #2a2930;
+            --bg: #faf9f7;
+            --bg-soft: #f4f2ed;
+            --card: #ffffff;
+            --card-hover: #fdfcfa;
 
-            --text: #ece8e2;
-            --text-soft: #b8b3ab;
+            --border: #e8e4dc;
+            --border-soft: #efebe3;
+
+            --text: #1a1815;
+            --text-soft: #4a4540;
             --muted: #8a857d;
 
-            --gold: #d4a574;
-            --gold-bright: #e8c491;
-            --gold-dim: #a8835a;
-            --gold-glow: rgba(212, 165, 116, 0.15);
-
-            --sage: #a8b5a0;
-            --terracotta: #c98970;
+            --gold: #b08d57;
+            --gold-bright: #c9a876;
+            --gold-dim: #8f7044;
+            --gold-glow: rgba(176, 141, 87, 0.10);
 
             --radius: 14px;
             --radius-sm: 8px;
@@ -48,6 +46,9 @@
 
             --ease: cubic-bezier(0.22, 1, 0.36, 1);
             --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+
+            --shadow: 0 1px 2px rgba(26, 24, 21, 0.04), 0 8px 24px rgba(26, 24, 21, 0.05);
+            --shadow-hover: 0 2px 4px rgba(26, 24, 21, 0.05), 0 16px 40px rgba(26, 24, 21, 0.08);
         }
 
         *, *::before, *::after { box-sizing: border-box; }
@@ -67,24 +68,23 @@
             overflow-x: hidden;
         }
 
-        /* Grain texture overlay */
+        /* Grain texture (subtle) */
         body::before {
             content: "";
             position: fixed;
             inset: 0;
             pointer-events: none;
             z-index: 9999;
-            opacity: 0.035;
+            opacity: 0.025;
             background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-            mix-blend-mode: overlay;
+            mix-blend-mode: multiply;
         }
 
         ::selection {
-            background: var(--gold);
-            color: var(--bg);
+            background: var(--gold-bright);
+            color: #fff;
         }
 
-        /* Custom scrollbar */
         ::-webkit-scrollbar { width: 10px; }
         ::-webkit-scrollbar-track { background: var(--bg); }
         ::-webkit-scrollbar-thumb {
@@ -104,16 +104,133 @@
         }
 
         /* ============================================
+           NAVBAR
+        ============================================ */
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(250, 249, 247, 0.88);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-bottom: 1px solid var(--border-soft);
+            padding: 16px 0;
+        }
+
+        .navbar-inner {
+            max-width: 1180px;
+            margin: 0 auto;
+            padding: 0 28px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 24px;
+        }
+
+        .nav-logo {
+            font-family: var(--font-display);
+            font-size: 1.35rem;
+            font-weight: 600;
+            color: var(--text);
+            text-decoration: none;
+            letter-spacing: -0.01em;
+        }
+
+        .nav-logo span { color: var(--gold); }
+
+        .nav-links {
+            display: flex;
+            gap: 28px;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        .nav-links a {
+            color: var(--text-soft);
+            text-decoration: none;
+            font-size: 0.84rem;
+            font-weight: 500;
+            position: relative;
+            padding: 4px 0;
+            transition: color 0.3s;
+        }
+
+        .nav-links a::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: var(--gold);
+            transition: width 0.4s var(--ease);
+        }
+
+        .nav-links a:hover { color: var(--gold); }
+        .nav-links a:hover::after { width: 100%; }
+
+        /* Language switcher */
+        .lang-switcher {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            padding: 3px;
+            background: var(--bg-soft);
+            border-radius: 999px;
+            border: 1px solid var(--border-soft);
+        }
+
+        .lang-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 12px;
+            background: transparent;
+            border: none;
+            border-radius: 999px;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: var(--muted);
+            letter-spacing: 0.03em;
+            transition: all 0.3s var(--ease);
+        }
+
+        .lang-btn .flag {
+            font-size: 0.95rem;
+            line-height: 1;
+            filter: saturate(0.85);
+            transition: filter 0.3s;
+        }
+
+        .lang-btn:hover {
+            color: var(--text);
+        }
+
+        .lang-btn.active {
+            background: var(--card);
+            color: var(--text);
+            box-shadow: 0 1px 3px rgba(26, 24, 21, 0.08);
+        }
+
+        .lang-btn.active .flag {
+            filter: saturate(1);
+        }
+
+        /* ============================================
            HERO
         ============================================ */
         .hero {
             position: relative;
-            padding: 90px 0 70px;
+            padding: 90px 0 80px;
             display: grid;
             grid-template-columns: 1fr auto;
             gap: 48px;
             align-items: center;
             border-bottom: 1px solid var(--border-soft);
+            margin-bottom: 80px;
         }
 
         .hero::before {
@@ -125,8 +242,7 @@
             height: 520px;
             background: radial-gradient(circle, var(--gold-glow) 0%, transparent 70%);
             pointer-events: none;
-            animation: float 12s ease-in-out infinite;
-            opacity: 0.6;
+            animation: float 14s ease-in-out infinite;
         }
 
         @keyframes float {
@@ -198,7 +314,6 @@
             display: flex;
             flex-wrap: wrap;
             gap: 8px;
-            margin-bottom: 6px;
         }
 
         .contact-pill {
@@ -225,6 +340,7 @@
             background: var(--card-hover);
             color: var(--text);
             transform: translateY(-2px);
+            box-shadow: var(--shadow);
         }
 
         .hero-portrait {
@@ -248,11 +364,12 @@
             padding: 6px;
             background: var(--card);
             display: block;
-            filter: grayscale(15%);
+            filter: saturate(0.9);
             transition: filter 0.6s var(--ease);
+            box-shadow: var(--shadow);
         }
 
-        .hero-portrait:hover img { filter: grayscale(0%); }
+        .hero-portrait:hover img { filter: saturate(1); }
 
         .hero-portrait::after {
             content: "";
@@ -260,81 +377,13 @@
             inset: -8px;
             border-radius: 50%;
             border: 1px dashed var(--gold-dim);
-            opacity: 0.4;
-            animation: spin 30s linear infinite;
+            opacity: 0.45;
+            animation: spin 40s linear infinite;
         }
 
         @keyframes spin {
             to { transform: rotate(360deg); }
         }
-
-        /* ============================================
-           NAVBAR (sticky)
-        ============================================ */
-        .navbar {
-            position: sticky;
-            top: 0;
-            z-index: 50;
-            background: rgba(23, 22, 26, 0.85);
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
-            border-bottom: 1px solid var(--border-soft);
-            padding: 16px 0;
-            margin-bottom: 70px;
-        }
-
-        .navbar-inner {
-            max-width: 1180px;
-            margin: 0 auto;
-            padding: 0 28px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 24px;
-        }
-
-        .nav-logo {
-            font-family: var(--font-display);
-            font-size: 1.35rem;
-            font-weight: 600;
-            color: var(--text);
-            text-decoration: none;
-            letter-spacing: -0.01em;
-        }
-
-        .nav-logo span { color: var(--gold); }
-
-        .nav-links {
-            display: flex;
-            gap: 28px;
-            list-style: none;
-            margin: 0;
-            padding: 0;
-        }
-
-        .nav-links a {
-            color: var(--text-soft);
-            text-decoration: none;
-            font-size: 0.84rem;
-            font-weight: 500;
-            position: relative;
-            padding: 4px 0;
-            transition: color 0.3s;
-        }
-
-        .nav-links a::after {
-            content: "";
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            width: 0;
-            height: 1px;
-            background: var(--gold);
-            transition: width 0.4s var(--ease);
-        }
-
-        .nav-links a:hover { color: var(--gold); }
-        .nav-links a:hover::after { width: 100%; }
 
         /* ============================================
            SECTIONS
@@ -388,10 +437,7 @@
             font-weight: 300;
         }
 
-        .profile-text p {
-            margin: 0 0 18px;
-        }
-
+        .profile-text p { margin: 0 0 18px; }
         .profile-text p:last-child { margin-bottom: 0; }
 
         .profile-text strong {
@@ -400,7 +446,7 @@
         }
 
         /* ============================================
-           TIMELINE (Expérience)
+           TIMELINE
         ============================================ */
         .timeline {
             position: relative;
@@ -432,7 +478,7 @@
             width: 13px;
             height: 13px;
             border-radius: 50%;
-            background: var(--bg);
+            background: var(--card);
             border: 2px solid var(--gold);
             transition: all 0.3s var(--ease);
         }
@@ -534,12 +580,13 @@
 
         .edu-card {
             background: var(--card);
-            border: 1px solid var(--border);
+            border: 1px solid var(--border-soft);
             border-radius: var(--radius);
             padding: 26px 28px;
             transition: all 0.4s var(--ease);
             position: relative;
             overflow: hidden;
+            box-shadow: var(--shadow);
         }
 
         .edu-card::before {
@@ -558,7 +605,7 @@
         .edu-card:hover {
             border-color: var(--gold-dim);
             transform: translateY(-4px);
-            background: var(--card-hover);
+            box-shadow: var(--shadow-hover);
         }
 
         .edu-card:hover::before { transform: scaleX(1); }
@@ -605,19 +652,20 @@
 
         .project-card {
             background: var(--card);
-            border: 1px solid var(--border);
+            border: 1px solid var(--border-soft);
             border-radius: var(--radius);
             padding: 28px 30px;
             transition: all 0.4s var(--ease);
             position: relative;
             display: flex;
             flex-direction: column;
+            box-shadow: var(--shadow);
         }
 
         .project-card:hover {
             border-color: var(--gold-dim);
-            background: var(--card-hover);
             transform: translateY(-4px);
+            box-shadow: var(--shadow-hover);
         }
 
         .project-tag {
@@ -660,7 +708,6 @@
         }
 
         .project-link:hover { gap: 12px; }
-
         .project-link i { font-size: 0.9rem; }
 
         /* ============================================
@@ -673,10 +720,7 @@
             align-items: start;
         }
 
-        .skill-category {
-            margin-bottom: 32px;
-        }
-
+        .skill-category { margin-bottom: 32px; }
         .skill-category:last-child { margin-bottom: 0; }
 
         .skill-cat-title {
@@ -689,10 +733,7 @@
             border-bottom: 1px solid var(--border-soft);
         }
 
-        .skill-row {
-            margin-bottom: 18px;
-        }
-
+        .skill-row { margin-bottom: 18px; }
         .skill-row:last-child { margin-bottom: 0; }
 
         .skill-row-head {
@@ -720,7 +761,6 @@
             background: var(--border-soft);
             border-radius: 999px;
             overflow: hidden;
-            position: relative;
         }
 
         .skill-fill {
@@ -735,13 +775,13 @@
             display: flex;
             flex-wrap: wrap;
             gap: 8px;
-            margin-top: 16px;
+            margin-top: 4px;
         }
 
         .skill-tag {
             padding: 6px 14px;
             background: var(--bg-soft);
-            border: 1px solid var(--border);
+            border: 1px solid var(--border-soft);
             border-radius: 999px;
             font-size: 0.78rem;
             color: var(--text-soft);
@@ -767,19 +807,20 @@
 
         .cert-card {
             background: var(--card);
-            border: 1px solid var(--border);
+            border: 1px solid var(--border-soft);
             border-radius: var(--radius);
             padding: 24px 26px;
             display: flex;
             align-items: flex-start;
             gap: 18px;
             transition: all 0.4s var(--ease);
+            box-shadow: var(--shadow);
         }
 
         .cert-card:hover {
             border-color: var(--gold-dim);
-            background: var(--card-hover);
             transform: translateY(-3px);
+            box-shadow: var(--shadow-hover);
         }
 
         .cert-icon {
@@ -830,10 +871,11 @@
 
         .lang-block {
             background: var(--card);
-            border: 1px solid var(--border);
+            border: 1px solid var(--border-soft);
             border-radius: var(--radius);
             padding: 24px 26px;
             transition: all 0.4s var(--ease);
+            box-shadow: var(--shadow);
         }
 
         .lang-block:hover { border-color: var(--gold-dim); }
@@ -881,7 +923,6 @@
             border-top: 1px solid var(--border-soft);
             border-bottom: 1px solid var(--border-soft);
             margin-bottom: 90px;
-            position: relative;
         }
 
         .quote-mark {
@@ -899,10 +940,8 @@
             font-style: italic;
             color: var(--text);
             line-height: 1.5;
-            margin: 0 0 20px;
+            margin: 0 auto 20px;
             max-width: 700px;
-            margin-left: auto;
-            margin-right: auto;
             font-weight: 400;
         }
 
@@ -939,6 +978,7 @@
             font-family: var(--font-display);
             font-style: italic;
             color: var(--text-soft);
+            font-size: 0.95rem;
         }
 
         /* ============================================
@@ -972,12 +1012,13 @@
             .exp-date { white-space: normal; }
             .project-card, .edu-card, .cert-card { padding: 22px 24px; }
             .section-head { flex-direction: column; gap: 6px; }
+            .lang-btn { padding: 5px 9px; font-size: 0.72rem; }
         }
 
         @media print {
-            body { background: #fff; color: #000; }
+            body { background: #fff; }
             body::before { display: none; }
-            .navbar { display: none; }
+            .navbar, .lang-switcher { display: none; }
             .section { opacity: 1; transform: none; page-break-inside: avoid; }
             .hero::before, .hero-portrait::after { display: none; }
             .skill-fill, .lang-fill { width: 0 !important; }
@@ -998,14 +1039,26 @@
     <nav class="navbar">
         <div class="navbar-inner">
             <a href="#" class="nav-logo">Ahmed <span>Sefdine</span></a>
+
             <ul class="nav-links">
-                <li><a href="#profil">Profil</a></li>
-                <li><a href="#experience">Expérience</a></li>
-                <li><a href="#formation">Formation</a></li>
-                <li><a href="#projets">Projets</a></li>
-                <li><a href="#competences">Compétences</a></li>
-                <li><a href="#certifications">Certifications</a></li>
+                <li><a href="#profil" data-i18n="nav.profile">Profil</a></li>
+                <li><a href="#experience" data-i18n="nav.experience">Expérience</a></li>
+                <li><a href="#formation" data-i18n="nav.education">Formation</a></li>
+                <li><a href="#projets" data-i18n="nav.projects">Projets</a></li>
+                <li><a href="#competences" data-i18n="nav.skills">Compétences</a></li>
+                <li><a href="#certifications" data-i18n="nav.certifications">Certifications</a></li>
             </ul>
+
+            <div class="lang-switcher" role="group" aria-label="Language / Langue">
+                <button class="lang-btn active" data-lang="fr" aria-label="Français">
+                    <span class="flag">🇫🇷</span>
+                    <span>FR</span>
+                </button>
+                <button class="lang-btn" data-lang="en" aria-label="English">
+                    <span class="flag">🇬🇧</span>
+                    <span>EN</span>
+                </button>
+            </div>
         </div>
     </nav>
 
@@ -1014,14 +1067,14 @@
         <!-- HERO -->
         <header class="hero">
             <div class="hero-content">
-                <div class="hero-eyebrow">Data Analyst — Dakar, Sénégal</div>
+                <div class="hero-eyebrow" data-i18n="hero.eyebrow">Data Analyst — Dakar, Sénégal</div>
 
                 <h1 class="hero-name">
                     Ahmed<br>
                     <em>Sefdine</em>
                 </h1>
 
-                <p class="hero-role">
+                <p class="hero-role" data-i18n="hero.role">
                     Analyste de données et <strong>Business Intelligence</strong>.
                     Je transforme les chiffres en décisions — avec rigueur, clarté
                     et un goût prononcé pour les projets qui comptent vraiment.
@@ -1054,11 +1107,11 @@
         <section class="section" id="profil">
             <div class="section-head">
                 <span class="section-num">01</span>
-                <h2 class="section-title">Profil</h2>
+                <h2 class="section-title" data-i18n="profile.title">Profil</h2>
             </div>
 
             <div class="profile-text">
-                <p>
+                <p data-i18n="profile.p1">
                     Analyste de données basé à Dakar, titulaire d'un <strong>Master 2
                     en Statistique et Informatique Décisionnelle</strong>. J'ai travaillé
                     dans plusieurs institutions publiques, au Sénégal (ANSD) et aux
@@ -1067,7 +1120,7 @@
                     de prix, trafic aérien.
                 </p>
 
-                <p>
+                <p data-i18n="profile.p2">
                     Au quotidien, je passe beaucoup de temps à nettoyer, croiser
                     et visualiser des données. Je travaille principalement avec
                     <strong>Python</strong>, <strong>SQL</strong> et <strong>Power BI</strong>,
@@ -1075,14 +1128,14 @@
                     projets où les chiffres servent vraiment à éclairer une décision.
                 </p>
 
-                <p>
+                <p data-i18n="profile.p3">
                     Depuis quelques mois, je forme aussi des apprenants via Data
                     Bridge sur la collecte, le traitement et l'analyse de données.
                     C'est un volet qui me tient à cœur, parce qu'il m'oblige à
                     rendre les concepts accessibles.
                 </p>
 
-                <p>
+                <p data-i18n="profile.p4">
                     Je cherche aujourd'hui à m'investir sur des projets de
                     <strong>Data Analytics</strong>, de <strong>Business Intelligence</strong>
                     et de <strong>Machine Learning</strong>, avec une exigence de
@@ -1095,15 +1148,15 @@
         <section class="section" id="experience">
             <div class="section-head">
                 <span class="section-num">02</span>
-                <h2 class="section-title">Expériences professionnelles</h2>
+                <h2 class="section-title" data-i18n="exp.section">Expériences professionnelles</h2>
             </div>
 
             <div class="timeline">
 
                 <article class="timeline-item">
                     <div class="exp-header">
-                        <h3 class="exp-title">Formateur indépendant en Data & Analyse de données</h3>
-                        <span class="exp-date">Depuis juillet 2026</span>
+                        <h3 class="exp-title" data-i18n="exp.1.title">Formateur indépendant en Data & Analyse de données</h3>
+                        <span class="exp-date" data-i18n="exp.1.date">Depuis juillet 2026</span>
                     </div>
                     <p class="exp-org">
                         Data Bridge —
@@ -1111,65 +1164,65 @@
                             databridge.wuaze.com
                         </a>
                     </p>
-                    <p class="exp-loc"><i class="fas fa-location-arrow"></i> À distance</p>
+                    <p class="exp-loc"><i class="fas fa-location-arrow"></i> <span data-i18n="exp.1.loc">À distance</span></p>
 
                     <ul class="exp-list">
-                        <li>J'anime des formations pratiques sur la collecte, le traitement et la visualisation des données.</li>
-                        <li>Je forme aux outils d'enquête : KoboToolbox, CSPro, Google Forms et Microsoft Forms.</li>
-                        <li>Je couvre aussi le traitement des données avec Excel, Python, SQL et Talend Open Studio.</li>
-                        <li>Côté statistiques, je propose des sessions sur R, IBM SPSS, Power BI et Apache Superset.</li>
-                        <li>J'introduis au Machine Learning avec Python et aux méthodes de suivi-évaluation de projets.</li>
-                        <li>Je prépare les supports, les exercices et les cas pratiques, et j'accompagne les apprenants sur leurs projets d'application.</li>
+                        <li data-i18n="exp.1.li1">J'anime des formations pratiques sur la collecte, le traitement et la visualisation des données.</li>
+                        <li data-i18n="exp.1.li2">Je forme aux outils d'enquête : KoboToolbox, CSPro, Google Forms et Microsoft Forms.</li>
+                        <li data-i18n="exp.1.li3">Je couvre aussi le traitement des données avec Excel, Python, SQL et Talend Open Studio.</li>
+                        <li data-i18n="exp.1.li4">Côté statistiques, je propose des sessions sur R, IBM SPSS, Power BI et Apache Superset.</li>
+                        <li data-i18n="exp.1.li5">J'introduis au Machine Learning avec Python et aux méthodes de suivi-évaluation de projets.</li>
+                        <li data-i18n="exp.1.li6">Je prépare les supports, les exercices et les cas pratiques, et j'accompagne les apprenants sur leurs projets d'application.</li>
                     </ul>
                 </article>
 
                 <article class="timeline-item">
                     <div class="exp-header">
-                        <h3 class="exp-title">Analyste de Données Junior</h3>
-                        <span class="exp-date">Oct. 2025 — Déc. 2025</span>
+                        <h3 class="exp-title" data-i18n="exp.2.title">Analyste de Données Junior</h3>
+                        <span class="exp-date" data-i18n="exp.2.date">Oct. 2025 — Déc. 2025</span>
                     </div>
-                    <p class="exp-org">
+                    <p class="exp-org" data-i18n="exp.2.org">
                         Agence Nationale de la Statistique et de la Démographie (ANSD)
                     </p>
-                    <p class="exp-loc"><i class="fas fa-location-arrow"></i> Diourbel, Sénégal</p>
+                    <p class="exp-loc"><i class="fas fa-location-arrow"></i> <span data-i18n="exp.2.loc">Diourbel, Sénégal</span></p>
 
                     <ul class="exp-list">
-                        <li>J'ai coordonné la collecte de données socio-économiques auprès de 20 services publics, puis consolidé la base régionale.</li>
-                        <li>J'ai participé au nettoyage et à la validation des données, ce qui a réduit d'environ 30 % les erreurs de saisie.</li>
-                        <li>J'ai contribué à la rédaction du Rapport sur la Situation Économique et Sociale (RSES) 2024 pour la région de Diourbel.</li>
+                        <li data-i18n="exp.2.li1">J'ai coordonné la collecte de données socio-économiques auprès de 20 services publics, puis consolidé la base régionale.</li>
+                        <li data-i18n="exp.2.li2">J'ai participé au nettoyage et à la validation des données, ce qui a réduit d'environ 30 % les erreurs de saisie.</li>
+                        <li data-i18n="exp.2.li3">J'ai contribué à la rédaction du Rapport sur la Situation Économique et Sociale (RSES) 2024 pour la région de Diourbel.</li>
                     </ul>
                 </article>
 
                 <article class="timeline-item">
                     <div class="exp-header">
-                        <h3 class="exp-title">Assistant Statistique</h3>
-                        <span class="exp-date">Mai 2021 — Déc. 2021</span>
+                        <h3 class="exp-title" data-i18n="exp.3.title">Assistant Statistique</h3>
+                        <span class="exp-date" data-i18n="exp.3.date">Mai 2021 — Déc. 2021</span>
                     </div>
-                    <p class="exp-org">
+                    <p class="exp-org" data-i18n="exp.3.org">
                         Institut National de la Statistique (INSEED)
                     </p>
-                    <p class="exp-loc"><i class="fas fa-location-arrow"></i> Moroni, Comores</p>
+                    <p class="exp-loc"><i class="fas fa-location-arrow"></i> <span data-i18n="exp.3.loc">Moroni, Comores</span></p>
 
                     <ul class="exp-list">
-                        <li>Je calculais et analysais les indices des prix à la consommation pour les rapports de l'Institut.</li>
-                        <li>Je présentais les résultats et les tendances économiques à la direction et au comité de pilotage.</li>
-                        <li>J'ai aussi travaillé sur les méthodologies de collecte terrain, pour accélérer la remontée des informations.</li>
+                        <li data-i18n="exp.3.li1">Je calculais et analysais les indices des prix à la consommation pour les rapports de l'Institut.</li>
+                        <li data-i18n="exp.3.li2">Je présentais les résultats et les tendances économiques à la direction et au comité de pilotage.</li>
+                        <li data-i18n="exp.3.li3">J'ai aussi travaillé sur les méthodologies de collecte terrain, pour accélérer la remontée des informations.</li>
                     </ul>
                 </article>
 
                 <article class="timeline-item">
                     <div class="exp-header">
-                        <h3 class="exp-title">Analyste de Données Aériennes</h3>
-                        <span class="exp-date">Juil. 2019 — Sept. 2019</span>
+                        <h3 class="exp-title" data-i18n="exp.4.title">Analyste de Données Aériennes</h3>
+                        <span class="exp-date" data-i18n="exp.4.date">Juil. 2019 — Sept. 2019</span>
                     </div>
-                    <p class="exp-org">
+                    <p class="exp-org" data-i18n="exp.4.org">
                         Agence Nationale de l'Aviation Civile et de la Météorologie (ANACM)
                     </p>
-                    <p class="exp-loc"><i class="fas fa-location-arrow"></i> Moroni, Comores</p>
+                    <p class="exp-loc"><i class="fas fa-location-arrow"></i> <span data-i18n="exp.4.loc">Moroni, Comores</span></p>
 
                     <ul class="exp-list">
-                        <li>J'ai mené une étude descriptive du trafic aérien national sur la période 2005-2017.</li>
-                        <li>J'ai analysé les tendances et rédigé un rapport de synthèse destiné à la direction.</li>
+                        <li data-i18n="exp.4.li1">J'ai mené une étude descriptive du trafic aérien national sur la période 2005-2017.</li>
+                        <li data-i18n="exp.4.li2">J'ai analysé les tendances et rédigé un rapport de synthèse destiné à la direction.</li>
                     </ul>
                 </article>
 
@@ -1180,31 +1233,31 @@
         <section class="section" id="formation">
             <div class="section-head">
                 <span class="section-num">03</span>
-                <h2 class="section-title">Formation</h2>
+                <h2 class="section-title" data-i18n="edu.section">Formation</h2>
             </div>
 
             <div class="edu-grid">
 
                 <div class="edu-card">
-                    <h3 class="edu-degree">Master 2 en Statistique et Informatique Décisionnelle</h3>
-                    <p class="edu-school">Université Alioune Diop de Bambey (UADB)</p>
-                    <p class="edu-meta">2022 — 2025 · Bambey, Sénégal</p>
-                    <p class="edu-note">
+                    <h3 class="edu-degree" data-i18n="edu.1.degree">Master 2 en Statistique et Informatique Décisionnelle</h3>
+                    <p class="edu-school" data-i18n="edu.1.school">Université Alioune Diop de Bambey (UADB)</p>
+                    <p class="edu-meta" data-i18n="edu.1.meta">2022 — 2025 · Bambey, Sénégal</p>
+                    <p class="edu-note" data-i18n="edu.1.note">
                         Mémoire portant sur l'analyse de survie du cancer de
                         l'estomac au Sénégal.
                     </p>
                 </div>
 
                 <div class="edu-card">
-                    <h3 class="edu-degree">Licence Professionnelle en Mathématiques, Statistique et Informatique Décisionnelle</h3>
-                    <p class="edu-school">Université des Comores</p>
-                    <p class="edu-meta">2019 — 2020 · Moroni, Comores</p>
+                    <h3 class="edu-degree" data-i18n="edu.2.degree">Licence Professionnelle en Mathématiques, Statistique et Informatique Décisionnelle</h3>
+                    <p class="edu-school" data-i18n="edu.2.school">Université des Comores</p>
+                    <p class="edu-meta" data-i18n="edu.2.meta">2019 — 2020 · Moroni, Comores</p>
                 </div>
 
                 <div class="edu-card">
-                    <h3 class="edu-degree">DUT en Statistique</h3>
-                    <p class="edu-school">Université des Comores</p>
-                    <p class="edu-meta">2017 — 2019 · Moroni, Comores</p>
+                    <h3 class="edu-degree" data-i18n="edu.3.degree">DUT en Statistique</h3>
+                    <p class="edu-school" data-i18n="edu.3.school">Université des Comores</p>
+                    <p class="edu-meta" data-i18n="edu.3.meta">2017 — 2019 · Moroni, Comores</p>
                 </div>
 
             </div>
@@ -1214,15 +1267,15 @@
         <section class="section" id="projets">
             <div class="section-head">
                 <span class="section-num">04</span>
-                <h2 class="section-title">Projets & Recherche</h2>
+                <h2 class="section-title" data-i18n="proj.section">Projets & Recherche</h2>
             </div>
 
             <div class="projects-grid">
 
                 <article class="project-card">
-                    <span class="project-tag">Recherche · Mémoire</span>
-                    <h3 class="project-title">Analyse de survie du cancer de l'estomac au Sénégal</h3>
-                    <p class="project-desc">
+                    <span class="project-tag" data-i18n="proj.1.tag">Recherche · Mémoire</span>
+                    <h3 class="project-title" data-i18n="proj.1.title">Analyse de survie du cancer de l'estomac au Sénégal</h3>
+                    <p class="project-desc" data-i18n="proj.1.desc">
                         Analyse rétrospective de 337 patients suivis sur 13 ans.
                         Application des méthodes de Kaplan-Meier et du modèle de
                         Cox, puis comparaison de Random Survival Forest et
@@ -1230,82 +1283,82 @@
                     </p>
                     <a class="project-link" href="https://github.com/sefdineahmed/shahidi"
                        target="_blank" rel="noopener noreferrer">
-                        Voir sur GitHub
+                        <span data-i18n="proj.link">Voir sur GitHub</span>
                         <i class="fas fa-arrow-right"></i>
                     </a>
                 </article>
 
                 <article class="project-card">
-                    <span class="project-tag">Business Intelligence</span>
-                    <h3 class="project-title">Superstore BI Dashboard</h3>
-                    <p class="project-desc">
+                    <span class="project-tag" data-i18n="proj.2.tag">Business Intelligence</span>
+                    <h3 class="project-title" data-i18n="proj.2.title">Superstore BI Dashboard</h3>
+                    <p class="project-desc" data-i18n="proj.2.desc">
                         Performance commerciale : ventes, rentabilité, segments
                         de clients. Modélisation des données, définition des KPI
                         et tableaux de bord interactifs.
                     </p>
                     <a class="project-link" href="https://github.com/sefdineahmed/superstore-bi"
                        target="_blank" rel="noopener noreferrer">
-                        Voir sur GitHub
+                        <span data-i18n="proj.link">Voir sur GitHub</span>
                         <i class="fas fa-arrow-right"></i>
                     </a>
                 </article>
 
                 <article class="project-card">
-                    <span class="project-tag">Data Analytics</span>
-                    <h3 class="project-title">NYC Taxi Analytics</h3>
-                    <p class="project-desc">
+                    <span class="project-tag" data-i18n="proj.3.tag">Data Analytics</span>
+                    <h3 class="project-title" data-i18n="proj.3.title">NYC Taxi Analytics</h3>
+                    <p class="project-desc" data-i18n="proj.3.desc">
                         Analyse des trajets de taxis jaunes à New York pour
                         comprendre la mobilité et la demande. Extraction et
                         analyse avec SQL, PostgreSQL et Python.
                     </p>
                     <a class="project-link" href="https://github.com/sefdineahmed/nyc-taxi"
                        target="_blank" rel="noopener noreferrer">
-                        Voir sur GitHub
+                        <span data-i18n="proj.link">Voir sur GitHub</span>
                         <i class="fas fa-arrow-right"></i>
                     </a>
                 </article>
 
                 <article class="project-card">
-                    <span class="project-tag">Machine Learning</span>
-                    <h3 class="project-title">Customer Churn Analytics</h3>
-                    <p class="project-desc">
+                    <span class="project-tag" data-i18n="proj.4.tag">Machine Learning</span>
+                    <h3 class="project-title" data-i18n="proj.4.title">Customer Churn Analytics</h3>
+                    <p class="project-desc" data-i18n="proj.4.desc">
                         Étude du désabonnement dans les télécoms : segmentation
                         de la clientèle et exploration de modèles de Machine
                         Learning pour la fidélisation.
                     </p>
                     <a class="project-link" href="https://github.com/sefdineahmed/customer-churn"
                        target="_blank" rel="noopener noreferrer">
-                        Voir sur GitHub
+                        <span data-i18n="proj.link">Voir sur GitHub</span>
                         <i class="fas fa-arrow-right"></i>
                     </a>
                 </article>
 
                 <article class="project-card">
-                    <span class="project-tag">Data Analytics</span>
-                    <h3 class="project-title">E-commerce Sales Analytics</h3>
-                    <p class="project-desc">
+                    <span class="project-tag" data-i18n="proj.5.tag">Data Analytics</span>
+                    <h3 class="project-title" data-i18n="proj.5.title">E-commerce Sales Analytics</h3>
+                    <p class="project-desc" data-i18n="proj.5.desc">
                         Analyse des ventes d'une boutique en ligne pour repérer
                         les tendances, les produits performants et les
                         comportements d'achat.
                     </p>
                     <a class="project-link" href="https://github.com/sefdineahmed/ecommerce-sales"
                        target="_blank" rel="noopener noreferrer">
-                        Voir sur GitHub
+                        <span data-i18n="proj.link">Voir sur GitHub</span>
                         <i class="fas fa-arrow-right"></i>
                     </a>
                 </article>
 
                 <article class="project-card">
-                    <span class="project-tag">Data Analytics</span>
-                    <h3 class="project-title">Hotel Booking Analytics</h3>
-                    <p class="project-desc">
+                    <span class="project-tag" data-i18n="proj.6.tag">Data Analytics</span>
+                    <h3 class="project-title" data-i18n="proj.6.title">Hotel Booking Analytics</h3>
+                    <p class="project-desc" data-i18n="proj.6.desc">
                         Analyse des réservations de deux hôtels (Resort et City),
                         avec un focus sur les annulations et la gestion des
                         capacités.
                     </p>
                     <a class="project-link" href="https://github.com/sefdineahmed/hotel-booking"
                        target="_blank" rel="noopener noreferrer">
-                        Voir sur GitHub
+                        <span data-i18n="proj.link">Voir sur GitHub</span>
                         <i class="fas fa-arrow-right"></i>
                     </a>
                 </article>
@@ -1317,15 +1370,14 @@
         <section class="section" id="competences">
             <div class="section-head">
                 <span class="section-num">05</span>
-                <h2 class="section-title">Compétences techniques</h2>
+                <h2 class="section-title" data-i18n="skills.section">Compétences techniques</h2>
             </div>
 
             <div class="skills-wrapper">
 
-                <!-- Colonne gauche -->
                 <div>
                     <div class="skill-category">
-                        <h3 class="skill-cat-title">Langages & Analyse</h3>
+                        <h3 class="skill-cat-title" data-i18n="skills.cat.lang">Langages & Analyse</h3>
 
                         <div class="skill-row">
                             <div class="skill-row-head">
@@ -1379,13 +1431,12 @@
                     </div>
                 </div>
 
-                <!-- Colonne droite -->
                 <div>
                     <div class="skill-category">
-                        <h3 class="skill-cat-title">Statistiques & Modélisation</h3>
+                        <h3 class="skill-cat-title" data-i18n="skills.cat.stats">Statistiques & Modélisation</h3>
                         <div class="skill-tags">
-                            <span class="skill-tag">Régression de Cox</span>
-                            <span class="skill-tag">Régression logistique</span>
+                            <span class="skill-tag" data-i18n="tag.cox">Régression de Cox</span>
+                            <span class="skill-tag" data-i18n="tag.logistic">Régression logistique</span>
                             <span class="skill-tag">Kaplan-Meier</span>
                             <span class="skill-tag">Random Forest</span>
                             <span class="skill-tag">Gradient Boosting</span>
@@ -1393,7 +1444,7 @@
                     </div>
 
                     <div class="skill-category">
-                        <h3 class="skill-cat-title">Visualisation & BI</h3>
+                        <h3 class="skill-cat-title" data-i18n="skills.cat.viz">Visualisation & BI</h3>
                         <div class="skill-tags">
                             <span class="skill-tag">Power BI</span>
                             <span class="skill-tag">DAX</span>
@@ -1405,7 +1456,7 @@
                     </div>
 
                     <div class="skill-category">
-                        <h3 class="skill-cat-title">ETL & Collecte</h3>
+                        <h3 class="skill-cat-title" data-i18n="skills.cat.etl">ETL & Collecte</h3>
                         <div class="skill-tags">
                             <span class="skill-tag">Talend Open Studio</span>
                             <span class="skill-tag">KoboToolbox</span>
@@ -1414,9 +1465,9 @@
                     </div>
 
                     <div class="skill-category">
-                        <h3 class="skill-cat-title">Outils & Collaboration</h3>
+                        <h3 class="skill-cat-title" data-i18n="skills.cat.tools">Outils & Collaboration</h3>
                         <div class="skill-tags">
-                            <span class="skill-tag">Excel avancé</span>
+                            <span class="skill-tag" data-i18n="tag.excel">Excel avancé</span>
                             <span class="skill-tag">Microsoft Access</span>
                             <span class="skill-tag">PowerPoint</span>
                             <span class="skill-tag">Git</span>
@@ -1432,7 +1483,7 @@
         <section class="section" id="certifications">
             <div class="section-head">
                 <span class="section-num">06</span>
-                <h2 class="section-title">Certifications</h2>
+                <h2 class="section-title" data-i18n="certs.section">Certifications</h2>
             </div>
 
             <div class="certs-grid">
@@ -1442,9 +1493,9 @@
                         <i class="fas fa-database"></i>
                     </div>
                     <div>
-                        <h3 class="cert-title">Data Engineering</h3>
-                        <p class="cert-issuer">FORCE N Sénégal</p>
-                        <p class="cert-note">Certification professionnelle</p>
+                        <h3 class="cert-title" data-i18n="cert.1.title">Data Engineering</h3>
+                        <p class="cert-issuer" data-i18n="cert.1.issuer">FORCE N Sénégal</p>
+                        <p class="cert-note" data-i18n="cert.1.note">Certification professionnelle</p>
                     </div>
                 </div>
 
@@ -1453,9 +1504,9 @@
                         <i class="fas fa-code"></i>
                     </div>
                     <div>
-                        <h3 class="cert-title">Low Code / No Code</h3>
-                        <p class="cert-issuer">FORCE N Sénégal</p>
-                        <p class="cert-note">Certification professionnelle</p>
+                        <h3 class="cert-title" data-i18n="cert.2.title">Low Code / No Code</h3>
+                        <p class="cert-issuer" data-i18n="cert.2.issuer">FORCE N Sénégal</p>
+                        <p class="cert-note" data-i18n="cert.2.note">Certification professionnelle</p>
                     </div>
                 </div>
 
@@ -1466,14 +1517,14 @@
         <section class="section" id="langues">
             <div class="section-head">
                 <span class="section-num">07</span>
-                <h2 class="section-title">Langues</h2>
+                <h2 class="section-title" data-i18n="langs.section">Langues</h2>
             </div>
 
             <div class="langs-grid">
                 <div class="lang-block">
                     <div class="lang-head">
-                        <span class="lang-name">Français</span>
-                        <span class="lang-level">Courant — langue de travail</span>
+                        <span class="lang-name" data-i18n="langs.french">Français</span>
+                        <span class="lang-level" data-i18n="langs.french.level">Courant — langue de travail</span>
                     </div>
                     <div class="lang-track">
                         <div class="lang-fill" data-width="85"></div>
@@ -1482,8 +1533,8 @@
 
                 <div class="lang-block">
                     <div class="lang-head">
-                        <span class="lang-name">Anglais</span>
-                        <span class="lang-level">Intermédiaire — lecture technique</span>
+                        <span class="lang-name" data-i18n="langs.english">Anglais</span>
+                        <span class="lang-level" data-i18n="langs.english.level">Intermédiaire — lecture technique</span>
                     </div>
                     <div class="lang-track">
                         <div class="lang-fill" data-width="60"></div>
@@ -1495,10 +1546,10 @@
         <!-- CITATION -->
         <div class="section quote-section">
             <div class="quote-mark">"</div>
-            <p class="quote-text">
+            <p class="quote-text" data-i18n="quote.text">
                 Sans données, vous n'êtes qu'une personne de plus avec une opinion.
             </p>
-            <div class="quote-author">W. Edwards Deming</div>
+            <div class="quote-author" data-i18n="quote.author">W. Edwards Deming</div>
         </div>
 
     </div>
@@ -1506,15 +1557,290 @@
     <!-- FOOTER -->
     <footer>
         <p class="footer-mark">
-            Conçu et écrit par <a href="https://github.com/sefdineahmed"
-                                  target="_blank" rel="noopener noreferrer">Ahmed Sefdine</a>
+            <span data-i18n="footer.made">Conçu et écrit par</span>
+            <a href="https://github.com/sefdineahmed" target="_blank" rel="noopener noreferrer">Ahmed Sefdine</a>
         </p>
-        <p>Dakar, Sénégal · 2026</p>
+        <p data-i18n="footer.location">Dakar, Sénégal · 2026</p>
     </footer>
 
     <!-- SCRIPT -->
     <script>
-        // Reveal sections on scroll
+        /* ============================================
+           TRANSLATIONS FR / EN
+        ============================================ */
+        const translations = {
+            fr: {
+                'nav.profile': 'Profil',
+                'nav.experience': 'Expérience',
+                'nav.education': 'Formation',
+                'nav.projects': 'Projets',
+                'nav.skills': 'Compétences',
+                'nav.certifications': 'Certifications',
+
+                'hero.eyebrow': 'Data Analyst — Dakar, Sénégal',
+                'hero.role': "Analyste de données et <strong>Business Intelligence</strong>. Je transforme les chiffres en décisions — avec rigueur, clarté et un goût prononcé pour les projets qui comptent vraiment.",
+
+                'profile.title': 'Profil',
+                'profile.p1': "Analyste de données basé à Dakar, titulaire d'un <strong>Master 2 en Statistique et Informatique Décisionnelle</strong>. J'ai travaillé dans plusieurs institutions publiques, au Sénégal (ANSD) et aux Comores (INSEED, ANACM), ce qui m'a permis de découvrir des terrains très différents : enquêtes socio-économiques, indices de prix, trafic aérien.",
+                'profile.p2': "Au quotidien, je passe beaucoup de temps à nettoyer, croiser et visualiser des données. Je travaille principalement avec <strong>Python</strong>, <strong>SQL</strong> et <strong>Power BI</strong>, et je m'intéresse de près au Machine Learning appliqué. J'aime les projets où les chiffres servent vraiment à éclairer une décision.",
+                'profile.p3': "Depuis quelques mois, je forme aussi des apprenants via Data Bridge sur la collecte, le traitement et l'analyse de données. C'est un volet qui me tient à cœur, parce qu'il m'oblige à rendre les concepts accessibles.",
+                'profile.p4': "Je cherche aujourd'hui à m'investir sur des projets de <strong>Data Analytics</strong>, de <strong>Business Intelligence</strong> et de <strong>Machine Learning</strong>, avec une exigence de rigueur et de clarté.",
+
+                'exp.section': 'Expériences professionnelles',
+                'exp.1.title': 'Formateur indépendant en Data & Analyse de données',
+                'exp.1.date': 'Depuis juillet 2026',
+                'exp.1.loc': 'À distance',
+                'exp.1.li1': "J'anime des formations pratiques sur la collecte, le traitement et la visualisation des données.",
+                'exp.1.li2': "Je forme aux outils d'enquête : KoboToolbox, CSPro, Google Forms et Microsoft Forms.",
+                'exp.1.li3': "Je couvre aussi le traitement des données avec Excel, Python, SQL et Talend Open Studio.",
+                'exp.1.li4': "Côté statistiques, je propose des sessions sur R, IBM SPSS, Power BI et Apache Superset.",
+                'exp.1.li5': "J'introduis au Machine Learning avec Python et aux méthodes de suivi-évaluation de projets.",
+                'exp.1.li6': "Je prépare les supports, les exercices et les cas pratiques, et j'accompagne les apprenants sur leurs projets d'application.",
+
+                'exp.2.title': 'Analyste de Données Junior',
+                'exp.2.date': 'Oct. 2025 — Déc. 2025',
+                'exp.2.org': 'Agence Nationale de la Statistique et de la Démographie (ANSD)',
+                'exp.2.loc': 'Diourbel, Sénégal',
+                'exp.2.li1': "J'ai coordonné la collecte de données socio-économiques auprès de 20 services publics, puis consolidé la base régionale.",
+                'exp.2.li2': "J'ai participé au nettoyage et à la validation des données, ce qui a réduit d'environ 30 % les erreurs de saisie.",
+                'exp.2.li3': "J'ai contribué à la rédaction du Rapport sur la Situation Économique et Sociale (RSES) 2024 pour la région de Diourbel.",
+
+                'exp.3.title': 'Assistant Statistique',
+                'exp.3.date': 'Mai 2021 — Déc. 2021',
+                'exp.3.org': 'Institut National de la Statistique (INSEED)',
+                'exp.3.loc': 'Moroni, Comores',
+                'exp.3.li1': "Je calculais et analysais les indices des prix à la consommation pour les rapports de l'Institut.",
+                'exp.3.li2': "Je présentais les résultats et les tendances économiques à la direction et au comité de pilotage.",
+                'exp.3.li3': "J'ai aussi travaillé sur les méthodologies de collecte terrain, pour accélérer la remontée des informations.",
+
+                'exp.4.title': 'Analyste de Données Aériennes',
+                'exp.4.date': 'Juil. 2019 — Sept. 2019',
+                'exp.4.org': "Agence Nationale de l'Aviation Civile et de la Météorologie (ANACM)",
+                'exp.4.loc': 'Moroni, Comores',
+                'exp.4.li1': "J'ai mené une étude descriptive du trafic aérien national sur la période 2005-2017.",
+                'exp.4.li2': "J'ai analysé les tendances et rédigé un rapport de synthèse destiné à la direction.",
+
+                'edu.section': 'Formation',
+                'edu.1.degree': 'Master 2 en Statistique et Informatique Décisionnelle',
+                'edu.1.school': 'Université Alioune Diop de Bambey (UADB)',
+                'edu.1.meta': '2022 — 2025 · Bambey, Sénégal',
+                'edu.1.note': "Mémoire portant sur l'analyse de survie du cancer de l'estomac au Sénégal.",
+                'edu.2.degree': 'Licence Professionnelle en Mathématiques, Statistique et Informatique Décisionnelle',
+                'edu.2.school': 'Université des Comores',
+                'edu.2.meta': '2019 — 2020 · Moroni, Comores',
+                'edu.3.degree': 'DUT en Statistique',
+                'edu.3.school': 'Université des Comores',
+                'edu.3.meta': '2017 — 2019 · Moroni, Comores',
+
+                'proj.section': 'Projets & Recherche',
+                'proj.link': 'Voir sur GitHub',
+                'proj.1.tag': 'Recherche · Mémoire',
+                'proj.1.title': "Analyse de survie du cancer de l'estomac au Sénégal",
+                'proj.1.desc': "Analyse rétrospective de 337 patients suivis sur 13 ans. Application des méthodes de Kaplan-Meier et du modèle de Cox, puis comparaison de Random Survival Forest et Gradient Boosting.",
+                'proj.2.tag': 'Business Intelligence',
+                'proj.2.title': 'Superstore BI Dashboard',
+                'proj.2.desc': "Performance commerciale : ventes, rentabilité, segments de clients. Modélisation des données, définition des KPI et tableaux de bord interactifs.",
+                'proj.3.tag': 'Data Analytics',
+                'proj.3.title': 'NYC Taxi Analytics',
+                'proj.3.desc': "Analyse des trajets de taxis jaunes à New York pour comprendre la mobilité et la demande. Extraction et analyse avec SQL, PostgreSQL et Python.",
+                'proj.4.tag': 'Machine Learning',
+                'proj.4.title': 'Customer Churn Analytics',
+                'proj.4.desc': "Étude du désabonnement dans les télécoms : segmentation de la clientèle et exploration de modèles de Machine Learning pour la fidélisation.",
+                'proj.5.tag': 'Data Analytics',
+                'proj.5.title': 'E-commerce Sales Analytics',
+                'proj.5.desc': "Analyse des ventes d'une boutique en ligne pour repérer les tendances, les produits performants et les comportements d'achat.",
+                'proj.6.tag': 'Data Analytics',
+                'proj.6.title': 'Hotel Booking Analytics',
+                'proj.6.desc': "Analyse des réservations de deux hôtels (Resort et City), avec un focus sur les annulations et la gestion des capacités.",
+
+                'skills.section': 'Compétences techniques',
+                'skills.cat.lang': 'Langages & Analyse',
+                'skills.cat.stats': 'Statistiques & Modélisation',
+                'skills.cat.viz': 'Visualisation & BI',
+                'skills.cat.etl': 'ETL & Collecte',
+                'skills.cat.tools': 'Outils & Collaboration',
+                'tag.cox': 'Régression de Cox',
+                'tag.logistic': 'Régression logistique',
+                'tag.excel': 'Excel avancé',
+
+                'certs.section': 'Certifications',
+                'cert.1.title': 'Data Engineering',
+                'cert.1.issuer': 'FORCE N Sénégal',
+                'cert.1.note': 'Certification professionnelle',
+                'cert.2.title': 'Low Code / No Code',
+                'cert.2.issuer': 'FORCE N Sénégal',
+                'cert.2.note': 'Certification professionnelle',
+
+                'langs.section': 'Langues',
+                'langs.french': 'Français',
+                'langs.french.level': 'Courant — langue de travail',
+                'langs.english': 'Anglais',
+                'langs.english.level': 'Intermédiaire — lecture technique',
+
+                'quote.text': "Sans données, vous n'êtes qu'une personne de plus avec une opinion.",
+                'quote.author': 'W. Edwards Deming',
+
+                'footer.made': 'Conçu et écrit par',
+                'footer.location': 'Dakar, Sénégal · 2026'
+            },
+
+            en: {
+                'nav.profile': 'Profile',
+                'nav.experience': 'Experience',
+                'nav.education': 'Education',
+                'nav.projects': 'Projects',
+                'nav.skills': 'Skills',
+                'nav.certifications': 'Certifications',
+
+                'hero.eyebrow': 'Data Analyst — Dakar, Senegal',
+                'hero.role': "Data analyst and <strong>Business Intelligence</strong> specialist. I turn numbers into decisions — with rigor, clarity, and a taste for projects that truly matter.",
+
+                'profile.title': 'Profile',
+                'profile.p1': "Data analyst based in Dakar, holding a <strong>Master's degree in Statistics and Decision Intelligence</strong>. I have worked in several public institutions in Senegal (ANSD) and the Comoros (INSEED, ANACM), which gave me exposure to very different fields: socio-economic surveys, price indices, air traffic.",
+                'profile.p2': "Every day, I spend a lot of time cleaning, cross-referencing and visualizing data. I work mainly with <strong>Python</strong>, <strong>SQL</strong> and <strong>Power BI</strong>, and I take a close interest in applied Machine Learning. I like projects where numbers really help inform a decision.",
+                'profile.p3': "For a few months now, I have also been training learners through Data Bridge on data collection, processing and analysis. It's a side of my work I care deeply about, because it pushes me to make concepts accessible.",
+                'profile.p4': "I am now looking to contribute to <strong>Data Analytics</strong>, <strong>Business Intelligence</strong> and <strong>Machine Learning</strong> projects, with a strong commitment to rigor and clarity.",
+
+                'exp.section': 'Professional Experience',
+                'exp.1.title': 'Independent Data & Analytics Trainer',
+                'exp.1.date': 'Since July 2026',
+                'exp.1.loc': 'Remote',
+                'exp.1.li1': "I lead hands-on training on data collection, processing and visualization.",
+                'exp.1.li2': "I teach survey tools: KoboToolbox, CSPro, Google Forms and Microsoft Forms.",
+                'exp.1.li3': "I also cover data processing with Excel, Python, SQL and Talend Open Studio.",
+                'exp.1.li4': "On the statistics side, I offer sessions on R, IBM SPSS, Power BI and Apache Superset.",
+                'exp.1.li5': "I introduce Machine Learning with Python and project monitoring and evaluation methods.",
+                'exp.1.li6': "I prepare materials, exercises and case studies, and support learners on their applied projects.",
+
+                'exp.2.title': 'Junior Data Analyst',
+                'exp.2.date': 'Oct. 2025 — Dec. 2025',
+                'exp.2.org': 'National Agency for Statistics and Demography (ANSD)',
+                'exp.2.loc': 'Diourbel, Senegal',
+                'exp.2.li1': "I coordinated the collection of socio-economic data from 20 public services, then consolidated the regional database.",
+                'exp.2.li2': "I took part in data cleaning and validation, which reduced input errors by about 30%.",
+                'exp.2.li3': "I contributed to drafting the 2024 Economic and Social Situation Report (RSES) for the Diourbel region.",
+
+                'exp.3.title': 'Statistical Assistant',
+                'exp.3.date': 'May 2021 — Dec. 2021',
+                'exp.3.org': 'National Institute of Statistics (INSEED)',
+                'exp.3.loc': 'Moroni, Comoros',
+                'exp.3.li1': "I calculated and analyzed consumer price indices for the Institute's reports.",
+                'exp.3.li2': "I presented results and economic trends to management and the steering committee.",
+                'exp.3.li3': "I also worked on field collection methods to speed up information reporting.",
+
+                'exp.4.title': 'Air Traffic Data Analyst',
+                'exp.4.date': 'July 2019 — Sept. 2019',
+                'exp.4.org': 'National Agency for Civil Aviation and Meteorology (ANACM)',
+                'exp.4.loc': 'Moroni, Comoros',
+                'exp.4.li1': "I conducted a descriptive study of national air traffic over the 2005–2017 period.",
+                'exp.4.li2': "I analyzed trends and drafted a summary report for management.",
+
+                'edu.section': 'Education',
+                'edu.1.degree': "Master's Degree in Statistics and Decision Intelligence",
+                'edu.1.school': 'Alioune Diop University of Bambey (UADB)',
+                'edu.1.meta': '2022 — 2025 · Bambey, Senegal',
+                'edu.1.note': "Thesis on survival analysis of stomach cancer in Senegal.",
+                'edu.2.degree': "Professional Bachelor's in Mathematics, Statistics and Decision Intelligence",
+                'edu.2.school': 'University of the Comoros',
+                'edu.2.meta': '2019 — 2020 · Moroni, Comoros',
+                'edu.3.degree': 'DUT in Statistics',
+                'edu.3.school': 'University of the Comoros',
+                'edu.3.meta': '2017 — 2019 · Moroni, Comoros',
+
+                'proj.section': 'Projects & Research',
+                'proj.link': 'View on GitHub',
+                'proj.1.tag': 'Research · Thesis',
+                'proj.1.title': 'Survival Analysis of Stomach Cancer in Senegal',
+                'proj.1.desc': "Retrospective analysis of 337 patients followed over 13 years. Application of Kaplan-Meier methods and the Cox model, then comparison of Random Survival Forest and Gradient Boosting.",
+                'proj.2.tag': 'Business Intelligence',
+                'proj.2.title': 'Superstore BI Dashboard',
+                'proj.2.desc': "Business performance: sales, profitability, customer segments. Data modeling, KPI definition and interactive dashboards.",
+                'proj.3.tag': 'Data Analytics',
+                'proj.3.title': 'NYC Taxi Analytics',
+                'proj.3.desc': "Analysis of yellow taxi trips in New York to understand mobility and demand. Extraction and analysis with SQL, PostgreSQL and Python.",
+                'proj.4.tag': 'Machine Learning',
+                'proj.4.title': 'Customer Churn Analytics',
+                'proj.4.desc': "Study of customer churn in telecoms: customer segmentation and exploration of Machine Learning models for retention.",
+                'proj.5.tag': 'Data Analytics',
+                'proj.5.title': 'E-commerce Sales Analytics',
+                'proj.5.desc': "Analysis of an online store's sales to identify trends, top-performing products and purchasing behaviors.",
+                'proj.6.tag': 'Data Analytics',
+                'proj.6.title': 'Hotel Booking Analytics',
+                'proj.6.desc': "Analysis of bookings for two hotels (Resort and City), with a focus on cancellations and capacity management.",
+
+                'skills.section': 'Technical Skills',
+                'skills.cat.lang': 'Languages & Analysis',
+                'skills.cat.stats': 'Statistics & Modeling',
+                'skills.cat.viz': 'Visualization & BI',
+                'skills.cat.etl': 'ETL & Collection',
+                'skills.cat.tools': 'Tools & Collaboration',
+                'tag.cox': 'Cox Regression',
+                'tag.logistic': 'Logistic Regression',
+                'tag.excel': 'Advanced Excel',
+
+                'certs.section': 'Certifications',
+                'cert.1.title': 'Data Engineering',
+                'cert.1.issuer': 'FORCE N Senegal',
+                'cert.1.note': 'Professional certification',
+                'cert.2.title': 'Low Code / No Code',
+                'cert.2.issuer': 'FORCE N Senegal',
+                'cert.2.note': 'Professional certification',
+
+                'langs.section': 'Languages',
+                'langs.french': 'French',
+                'langs.french.level': 'Fluent — working language',
+                'langs.english': 'English',
+                'langs.english.level': 'Intermediate — technical reading',
+
+                'quote.text': "Without data, you're just another person with an opinion.",
+                'quote.author': 'W. Edwards Deming',
+
+                'footer.made': 'Designed and written by',
+                'footer.location': 'Dakar, Senegal · 2026'
+            }
+        };
+
+        /* ============================================
+           LANGUAGE SWITCHING
+        ============================================ */
+        let currentLang = 'fr';
+
+        function setLanguage(lang) {
+            if (!translations[lang]) return;
+            currentLang = lang;
+            document.documentElement.lang = lang;
+
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                const val = translations[lang][key];
+                if (val !== undefined) {
+                    el.innerHTML = val;
+                }
+            });
+
+            document.querySelectorAll('.lang-btn').forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.lang === lang);
+            });
+
+            try { localStorage.setItem('preferred-lang', lang); } catch (e) {}
+        }
+
+        // Restore saved language
+        (function () {
+            let saved = null;
+            try { saved = localStorage.getItem('preferred-lang'); } catch (e) {}
+            if (saved && translations[saved]) {
+                setLanguage(saved);
+            }
+        })();
+
+        document.querySelectorAll('.lang-btn').forEach(btn => {
+            btn.addEventListener('click', () => setLanguage(btn.dataset.lang));
+        });
+
+        /* ============================================
+           REVEAL SECTIONS ON SCROLL
+        ============================================ */
         const sections = document.querySelectorAll('.section');
 
         const revealObserver = new IntersectionObserver((entries) => {
@@ -1531,7 +1857,9 @@
 
         sections.forEach((section) => revealObserver.observe(section));
 
-        // Animate progress bars when visible
+        /* ============================================
+           ANIMATE PROGRESS BARS
+        ============================================ */
         const bars = document.querySelectorAll('.skill-fill, .lang-fill');
 
         const barObserver = new IntersectionObserver((entries) => {
@@ -1539,7 +1867,6 @@
                 if (entry.isIntersecting) {
                     const target = entry.target;
                     const width = target.getAttribute('data-width');
-                    // small delay for smoother perception
                     setTimeout(() => {
                         target.style.width = width + '%';
                     }, 150);
@@ -1550,7 +1877,9 @@
 
         bars.forEach((bar) => barObserver.observe(bar));
 
-        // Smooth scroll offset for sticky navbar
+        /* ============================================
+           SMOOTH SCROLL WITH STICKY OFFSET
+        ============================================ */
         document.querySelectorAll('.nav-links a, .nav-logo').forEach((link) => {
             link.addEventListener('click', (e) => {
                 const href = link.getAttribute('href');
