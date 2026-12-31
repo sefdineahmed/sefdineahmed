@@ -53,7 +53,7 @@
             --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 4px 12px rgba(15, 23, 42, 0.04);
             --shadow-lg: 0 4px 12px rgba(15, 23, 42, 0.06), 0 12px 32px rgba(15, 23, 42, 0.08);
 
-            --nav-h: 72px;
+            --nav-h: 58px;
         }
 
         *, *::before, *::after { box-sizing: border-box; }
@@ -128,7 +128,7 @@
 
         .logo {
             font-family: var(--font-display);
-            font-size: 1.35rem;
+            font-size: 1.3rem;
             font-weight: 600;
             color: var(--text);
             text-decoration: none;
@@ -140,12 +140,12 @@
         .nav-right {
             display: flex;
             align-items: center;
-            gap: 28px;
+            gap: 24px;
         }
 
         .nav-links {
             display: flex;
-            gap: 26px;
+            gap: 24px;
             list-style: none;
             margin: 0;
             padding: 0;
@@ -179,7 +179,7 @@
         .lang-switch {
             display: flex;
             gap: 4px;
-            padding: 4px;
+            padding: 3px;
             background: var(--bg-alt);
             border: 1px solid var(--border);
             border-radius: 999px;
@@ -189,12 +189,12 @@
             display: flex;
             align-items: center;
             gap: 6px;
-            padding: 5px 10px;
+            padding: 4px 9px;
             background: transparent;
             border: none;
             border-radius: 999px;
             cursor: pointer;
-            font-size: 0.7rem;
+            font-size: 0.68rem;
             font-weight: 700;
             letter-spacing: 0.04em;
             color: var(--text-soft);
@@ -203,8 +203,8 @@
         }
 
         .lang-btn img {
-            width: 18px;
-            height: 13px;
+            width: 16px;
+            height: 12px;
             border-radius: 2px;
             object-fit: cover;
             display: block;
@@ -222,13 +222,13 @@
         }
 
         /* ============================================
-           HERO — plein écran
+           HERO
         ============================================ */
         .hero {
-            min-height: calc(100vh - var(--nav-h));
+            min-height: calc(84vh - var(--nav-h));
             display: flex;
             align-items: center;
-            padding: 60px 28px;
+            padding: 18px 28px 24px;
             position: relative;
             overflow: hidden;
         }
@@ -256,7 +256,7 @@
             margin: 0 auto;
             display: grid;
             grid-template-columns: 1.2fr 1fr;
-            gap: 60px;
+            gap: 50px;
             align-items: center;
             position: relative;
             z-index: 1;
@@ -281,27 +281,27 @@
             display: inline-flex;
             align-items: center;
             gap: 10px;
-            font-size: 0.72rem;
+            font-size: 0.7rem;
             letter-spacing: 0.22em;
             text-transform: uppercase;
             color: var(--blue);
             font-weight: 600;
-            margin-bottom: 22px;
+            margin-bottom: 12px;
         }
 
         .hero-eyebrow::before {
             content: "";
-            width: 32px;
+            width: 28px;
             height: 2px;
             background: var(--blue);
         }
 
         .hero-name {
             font-family: var(--font-display);
-            font-size: clamp(3rem, 6.5vw, 5.2rem);
+            font-size: clamp(2.8rem, 6vw, 4.8rem);
             font-weight: 500;
             line-height: 1;
-            margin: 0 0 18px;
+            margin: 0 0 12px;
             letter-spacing: -0.02em;
             color: var(--text);
         }
@@ -313,12 +313,12 @@
         }
 
         .hero-role {
-            font-size: 1.05rem;
+            font-size: 1rem;
             color: var(--text-soft);
-            margin: 0 0 32px;
+            margin: 0 0 22px;
             font-weight: 400;
             max-width: 520px;
-            line-height: 1.75;
+            line-height: 1.7;
         }
 
         .hero-role strong {
@@ -336,11 +336,11 @@
             display: inline-flex;
             align-items: center;
             gap: 9px;
-            padding: 10px 18px;
+            padding: 9px 16px;
             background: var(--bg-alt);
             border: 1px solid var(--border);
             border-radius: 999px;
-            font-size: 0.82rem;
+            font-size: 0.8rem;
             color: var(--text);
             text-decoration: none;
             font-weight: 500;
@@ -372,8 +372,8 @@
         }
 
         .hero-portrait img {
-            width: 320px;
-            height: 320px;
+            width: 300px;
+            height: 300px;
             border-radius: 50%;
             object-fit: cover;
             border: 3px solid var(--blue);
@@ -392,10 +392,14 @@
            SECTIONS
         ============================================ */
         .section {
-            margin-bottom: 100px;
+            margin-bottom: 76px;
             opacity: 0;
-            transform: translateY(30px);
+            transform: translateY(28px);
             transition: opacity 0.9s var(--ease-out), transform 0.9s var(--ease-out);
+        }
+
+        .section:first-of-type {
+            margin-top: 12px;
         }
 
         .section.visible {
@@ -406,13 +410,13 @@
         .section-head {
             display: flex;
             align-items: baseline;
-            gap: 18px;
-            margin-bottom: 36px;
+            gap: 16px;
+            margin-bottom: 26px;
         }
 
         .section-num {
             font-family: var(--font-display);
-            font-size: 1.15rem;
+            font-size: 1.1rem;
             font-style: italic;
             color: var(--blue);
             font-weight: 400;
@@ -420,7 +424,7 @@
 
         .section-title {
             font-family: var(--font-display);
-            font-size: clamp(1.8rem, 3.2vw, 2.4rem);
+            font-size: clamp(1.75rem, 3vw, 2.2rem);
             font-weight: 600;
             margin: 0;
             letter-spacing: -0.01em;
@@ -432,15 +436,15 @@
            PROFIL
         ============================================ */
         .profile-text {
-            font-size: 1.05rem;
-            line-height: 1.9;
+            font-size: 1.02rem;
+            line-height: 1.85;
             color: var(--text-soft);
             max-width: 100%;
             font-weight: 400;
         }
 
         .profile-text p {
-            margin: 0 0 20px;
+            margin: 0 0 16px;
         }
 
         .profile-text p:last-child { margin-bottom: 0; }
@@ -470,7 +474,7 @@
 
         .timeline-item {
             position: relative;
-            padding-bottom: 44px;
+            padding-bottom: 40px;
         }
 
         .timeline-item:last-child { padding-bottom: 0; }
@@ -505,7 +509,7 @@
 
         .exp-title {
             font-family: var(--font-display);
-            font-size: 1.3rem;
+            font-size: 1.25rem;
             font-weight: 600;
             color: var(--text);
             margin: 0;
@@ -540,7 +544,7 @@
         .exp-loc {
             font-size: 0.82rem;
             color: var(--muted);
-            margin: 0 0 16px;
+            margin: 0 0 14px;
             display: flex;
             align-items: center;
             gap: 8px;
@@ -559,10 +563,10 @@
         .exp-list li {
             position: relative;
             padding-left: 20px;
-            margin-bottom: 10px;
-            font-size: 0.93rem;
+            margin-bottom: 9px;
+            font-size: 0.92rem;
             color: var(--text-soft);
-            line-height: 1.75;
+            line-height: 1.7;
         }
 
         .exp-list li::before {
@@ -582,14 +586,14 @@
         .edu-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 22px;
+            gap: 20px;
         }
 
         .edu-card {
             background: #fff;
             border: 1px solid var(--border);
             border-radius: var(--radius);
-            padding: 28px 30px;
+            padding: 26px 28px;
             transition: all 0.4s var(--ease);
             position: relative;
             overflow: hidden;
@@ -619,7 +623,7 @@
 
         .edu-degree {
             font-family: var(--font-display);
-            font-size: 1.2rem;
+            font-size: 1.15rem;
             font-weight: 600;
             color: var(--text);
             margin: 0 0 6px;
@@ -636,7 +640,7 @@
         .edu-meta {
             font-size: 0.8rem;
             color: var(--muted);
-            margin: 0 0 14px;
+            margin: 0 0 12px;
         }
 
         .edu-note {
@@ -644,7 +648,7 @@
             color: var(--text-soft);
             margin: 0;
             line-height: 1.65;
-            padding-top: 14px;
+            padding-top: 12px;
             border-top: 1px solid var(--border-soft);
         }
 
@@ -654,14 +658,14 @@
         .projects-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-            gap: 22px;
+            gap: 20px;
         }
 
         .project-card {
             background: #fff;
             border: 1px solid var(--border);
             border-radius: var(--radius);
-            padding: 28px 30px;
+            padding: 26px 28px;
             transition: all 0.4s var(--ease);
             display: flex;
             flex-direction: column;
@@ -676,28 +680,28 @@
 
         .project-tag {
             display: inline-block;
-            font-size: 0.68rem;
+            font-size: 0.66rem;
             letter-spacing: 0.18em;
             text-transform: uppercase;
             color: var(--blue);
             font-weight: 700;
-            margin-bottom: 14px;
+            margin-bottom: 12px;
         }
 
         .project-title {
             font-family: var(--font-display);
-            font-size: 1.3rem;
+            font-size: 1.25rem;
             font-weight: 600;
             color: var(--text);
-            margin: 0 0 12px;
+            margin: 0 0 10px;
             line-height: 1.35;
         }
 
         .project-desc {
             font-size: 0.9rem;
             color: var(--text-soft);
-            margin: 0 0 22px;
-            line-height: 1.75;
+            margin: 0 0 20px;
+            line-height: 1.7;
             flex-grow: 1;
         }
 
@@ -728,27 +732,27 @@
         }
 
         .skill-category {
-            margin-bottom: 34px;
+            margin-bottom: 30px;
         }
 
         .skill-category:last-child { margin-bottom: 0; }
 
         .skill-cat-title {
             font-family: var(--font-display);
-            font-size: 1.15rem;
+            font-size: 1.1rem;
             font-weight: 600;
             color: var(--text);
-            margin: 0 0 20px;
+            margin: 0 0 16px;
         }
 
-        .skill-row { margin-bottom: 20px; }
+        .skill-row { margin-bottom: 16px; }
         .skill-row:last-child { margin-bottom: 0; }
 
         .skill-row-head {
             display: flex;
             justify-content: space-between;
             align-items: baseline;
-            margin-bottom: 8px;
+            margin-bottom: 7px;
             font-size: 0.88rem;
         }
 
@@ -786,11 +790,11 @@
         }
 
         .skill-tag {
-            padding: 6px 14px;
+            padding: 5px 13px;
             background: var(--bg-alt);
             border: 1px solid var(--border);
             border-radius: 999px;
-            font-size: 0.78rem;
+            font-size: 0.77rem;
             color: var(--text-soft);
             transition: all 0.3s var(--ease);
             cursor: default;
@@ -809,17 +813,17 @@
         .certs-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 22px;
+            gap: 20px;
         }
 
         .cert-card {
             background: #fff;
             border: 1px solid var(--border);
             border-radius: var(--radius);
-            padding: 26px 28px;
+            padding: 24px 26px;
             display: flex;
             align-items: flex-start;
-            gap: 18px;
+            gap: 16px;
             transition: all 0.4s var(--ease);
             box-shadow: var(--shadow-sm);
         }
@@ -831,20 +835,20 @@
         }
 
         .cert-icon {
-            width: 46px;
-            height: 46px;
+            width: 44px;
+            height: 44px;
             flex-shrink: 0;
             border-radius: 12px;
             background: var(--red-light);
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 1.1rem;
+            font-size: 1rem;
         }
 
         .cert-title {
             font-family: var(--font-display);
-            font-size: 1.15rem;
+            font-size: 1.1rem;
             font-weight: 600;
             color: var(--text);
             margin: 0 0 4px;
@@ -854,12 +858,12 @@
         .cert-issuer {
             font-size: 0.85rem;
             color: var(--blue);
-            margin: 0 0 6px;
+            margin: 0 0 4px;
             font-weight: 600;
         }
 
         .cert-note {
-            font-size: 0.78rem;
+            font-size: 0.77rem;
             color: var(--muted);
             margin: 0;
             line-height: 1.5;
@@ -871,14 +875,14 @@
         .langs-grid {
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 28px;
+            gap: 24px;
         }
 
         .lang-block {
             background: #fff;
             border: 1px solid var(--border);
             border-radius: var(--radius);
-            padding: 26px 28px;
+            padding: 22px 26px;
             transition: all 0.4s var(--ease);
             box-shadow: var(--shadow-sm);
         }
@@ -892,14 +896,14 @@
             display: flex;
             justify-content: space-between;
             align-items: baseline;
-            margin-bottom: 14px;
+            margin-bottom: 12px;
             gap: 12px;
             flex-wrap: wrap;
         }
 
         .lang-name {
             font-family: var(--font-display);
-            font-size: 1.25rem;
+            font-size: 1.2rem;
             font-weight: 600;
             color: var(--text);
         }
@@ -929,10 +933,10 @@
         ============================================ */
         .quote-section {
             text-align: center;
-            padding: 80px 20px;
+            padding: 60px 20px;
             background: var(--bg-alt);
             border-radius: var(--radius);
-            margin-bottom: 90px;
+            margin-bottom: 70px;
             position: relative;
             overflow: hidden;
         }
@@ -951,28 +955,28 @@
 
         .quote-mark {
             font-family: var(--font-display);
-            font-size: 5rem;
+            font-size: 4.5rem;
             color: var(--blue);
             line-height: 0.8;
-            margin-bottom: 16px;
+            margin-bottom: 12px;
             opacity: 0.25;
             position: relative;
         }
 
         .quote-text {
             font-family: var(--font-display);
-            font-size: clamp(1.4rem, 2.6vw, 2rem);
+            font-size: clamp(1.35rem, 2.5vw, 1.85rem);
             font-style: italic;
             color: var(--text);
             line-height: 1.5;
-            margin: 0 auto 22px;
-            max-width: 700px;
+            margin: 0 auto 20px;
+            max-width: 680px;
             font-weight: 500;
             position: relative;
         }
 
         .quote-author {
-            font-size: 0.82rem;
+            font-size: 0.8rem;
             color: var(--blue);
             letter-spacing: 0.18em;
             text-transform: uppercase;
@@ -984,14 +988,14 @@
            FOOTER
         ============================================ */
         footer {
-            padding: 40px 0 60px;
+            padding: 32px 0 44px;
             text-align: center;
             font-size: 0.82rem;
             color: var(--muted);
             background: var(--bg-alt);
         }
 
-        footer p { margin: 0 0 8px; }
+        footer p { margin: 0 0 6px; }
 
         footer a {
             color: var(--blue);
@@ -1006,8 +1010,8 @@
             font-family: var(--font-display);
             font-style: italic;
             color: var(--text-soft);
-            font-size: 0.95rem;
-            margin-bottom: 12px;
+            font-size: 0.92rem;
+            margin-bottom: 10px;
         }
 
         /* ============================================
@@ -1016,10 +1020,15 @@
         @media (max-width: 960px) {
             .nav-links { display: none; }
 
+            .hero {
+                min-height: auto;
+                padding: 30px 24px 40px;
+            }
+
             .hero-inner {
                 grid-template-columns: 1fr;
                 text-align: center;
-                gap: 40px;
+                gap: 32px;
             }
 
             .hero-eyebrow { justify-content: center; }
@@ -1028,35 +1037,36 @@
             .hero-role { margin-left: auto; margin-right: auto; }
             .hero-contacts { justify-content: center; }
             .hero-portrait { order: -1; }
-            .hero-portrait img { width: 240px; height: 240px; }
+            .hero-portrait img { width: 220px; height: 220px; }
 
-            .skills-wrapper { grid-template-columns: 1fr; }
+            .skills-wrapper { grid-template-columns: 1fr; gap: 28px; }
             .langs-grid { grid-template-columns: 1fr; }
         }
 
         @media (max-width: 560px) {
-            :root { --nav-h: 64px; }
+            :root { --nav-h: 52px; }
 
             .wrapper, .nav-inner { padding: 0 20px; }
-            .hero { padding: 40px 20px; }
-            .hero-name { font-size: 2.8rem; }
-            .hero-portrait img { width: 200px; height: 200px; }
+            .hero { padding: 22px 20px 30px; }
+            .hero-name { font-size: 2.5rem; }
+            .hero-portrait img { width: 190px; height: 190px; }
 
-            .section { margin-bottom: 70px; }
-            .section-head { flex-direction: column; gap: 4px; margin-bottom: 28px; }
+            .section { margin-bottom: 56px; }
+            .section-head { flex-direction: column; gap: 2px; margin-bottom: 22px; }
 
             .timeline { padding-left: 30px; }
             .timeline-item::before { left: -24px; width: 12px; height: 12px; }
             .timeline::before { left: 10px; }
+            .timeline-item { padding-bottom: 32px; }
 
             .exp-header { flex-direction: column; gap: 4px; }
             .exp-date { white-space: normal; }
 
             .project-card, .edu-card, .cert-card, .lang-block {
-                padding: 22px 24px;
+                padding: 20px 22px;
             }
 
-            .quote-section { padding: 50px 20px; }
+            .quote-section { padding: 40px 18px; }
         }
 
         @media (prefers-reduced-motion: reduce) {
@@ -1068,7 +1078,7 @@
 
         @media print {
             .navbar, .lang-switch { display: none; }
-            .hero { min-height: auto; padding: 40px 0; }
+            .hero { min-height: auto; padding: 30px 0; }
             .section { opacity: 1; transform: none; page-break-inside: avoid; }
             .hero::before { display: none; }
             .skill-fill, .lang-fill { width: 0 !important; }
@@ -1110,7 +1120,7 @@
     </nav>
 
     <!-- ============================================
-         HERO — plein écran
+         HERO
     ============================================ -->
     <header class="hero">
         <div class="hero-inner">
@@ -1876,23 +1886,19 @@
         function setLang(lang) {
             currentLang = lang;
 
-            // Text content (simple)
             document.querySelectorAll('[data-fr]').forEach((el) => {
                 if (el.hasAttribute('data-fr-html')) return;
                 const val = el.getAttribute('data-' + lang);
                 if (val !== null) el.textContent = val;
             });
 
-            // HTML content (with strong tags etc.)
             document.querySelectorAll('[data-fr-html]').forEach((el) => {
                 const val = el.getAttribute('data-' + lang + '-html');
                 if (val !== null) el.innerHTML = val;
             });
 
-            // Update html lang attribute
             document.documentElement.lang = lang;
 
-            // Active button
             langButtons.forEach((btn) => {
                 btn.classList.toggle('active', btn.dataset.lang === lang);
             });
@@ -1917,8 +1923,8 @@
                 }
             });
         }, {
-            threshold: 0.06,
-            rootMargin: '0px 0px -60px 0px'
+            threshold: 0.04,
+            rootMargin: '0px 0px -40px 0px'
         });
 
         sections.forEach((section) => revealObserver.observe(section));
@@ -1951,7 +1957,7 @@
 
                 e.preventDefault();
                 const navHeight = document.querySelector('.navbar').offsetHeight;
-                const top = target.getBoundingClientRect().top + window.pageYOffset - navHeight - 20;
+                const top = target.getBoundingClientRect().top + window.pageYOffset - navHeight - 12;
 
                 window.scrollTo({ top, behavior: 'smooth' });
             });
